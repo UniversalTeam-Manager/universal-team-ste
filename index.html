@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Team — Сервисы по Blox Fruits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-black: #000000;
+      --card-bg: rgba(10, 10, 10, 0.84);
+      --border-subtle: rgba(255, 255, 255, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #ffffff;
+      overflow-x: hidden;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .bg-logo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bg-logo-parallax {
+      transform: translate3d(0, var(--bg-offset, 0px), 0) rotate(-12deg) scale(1.15);
+      transition: transform 0.12s ease-out;
+      opacity: 0.10;
+      width: min(92vw, 1120px);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filter-btn.active,
+    .pay-cat-btn.active {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-white selection:text-black">
+
+  <div class="bg-logo-layer" aria-hidden="true">
+    <div class="bg-logo-parallax" id="bgLogoParallax">
+      <svg viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <rect x="18" y="24" width="1164" height="232" rx="44" stroke="#FFFFFF" stroke-width="16" />
+        <text
+          x="600"
+          y="188"
+          text-anchor="middle"
+          fill="#FFFFFF"
+          font-size="146"
+          font-weight="900"
+          font-style="italic"
+          letter-spacing="10"
+          font-family="Arial Black, Impact, system-ui, sans-serif"
+        >UNIVERSAL</text>
+      </svg>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/15 bg-black/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+      <a href="#" class="flex items-center gap-3">
+        <span class="inline-flex -skew-x-12 items-center rounded-md border border-white px-2.5 py-0.5 text-sm font-black tracking-wider text-white">
+          UNIVERSAL
+        </span>
+        <span class="text-xs uppercase tracking-[0.2em] text-neutral-400 hidden sm:inline">Team</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm text-neutral-300">
+        <a href="#services" class="hover:text-white transition">Услуги</a>
+        <a href="#calculator" class="hover:text-white transition">Заявка</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 pb-20">
+    <section class="pt-14 pb-12 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs text-neutral-200 mb-6">
+        <span>Собственный приватный скрипт</span>
+        <span class="text-neutral-500">&bull;</span>
+        <span>10:00 &ndash; 24:00 МСК</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white">
+        UNIVERSAL TEAM
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-neutral-300">
+        Сервисы по <span class="text-white font-semibold">Blox Fruits</span>. Выполняем заказы через собственный скрипт. Оплата &mdash; <span class="text-white font-semibold">мификами, скинами, мутациями и перманентами</span>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#calculator" class="rounded-xl bg-white px-6 py-3 text-sm font-bold text-black hover:bg-neutral-200 transition">
+          Оформить заказ
+        </a>
+        <a href="#services" class="rounded-xl border border-white/25 bg-black/70 px-6 py-3 text-sm font-semibold text-white hover:border-white transition">
+          Смотреть прайс
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-3xl font-black text-white">119</div>
+          <div class="text-xs uppercase tracking-wider text-neutral-400 mt-1">Выполненных заказов</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-3xl font-black text-white">4.7 / 5.0</div>
+          <div class="text-xs uppercase tracking-wider text-neutral-400 mt-1">Средний рейтинг</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-3xl font-black text-white">10:00&ndash;24:00</div>
+          <div class="text-xs uppercase tracking-wider text-neutral-400 mt-1">График работы (МСК)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black">Услуги и прайс-лист</h2>
+          <p class="text-sm text-neutral-400 mt-1">
+            Ориентируемся на рынок и трекеры вроде Bloxfruitsvalues.com; итоговый курс фиксируется при подтверждении.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="categoryFilters">
+          <button type="button" data-filter="all" class="filter-btn active rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-semibold transition">Все</button>
+          <button type="button" data-filter="grind" class="filter-btn rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 transition">Фарм и MAX</button>
+          <button type="button" data-filter="raids" class="filter-btn rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 transition">V4 и Рейды</button>
+          <button type="button" data-filter="spawns" class="filter-btn rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 transition">Спавны и Мираж</button>
+          <button type="button" data-filter="styles" class="filter-btn rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-neutral-300 transition">Оружие и стили</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="servicesGrid">
+        <!-- 1. MAX уровень -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="grind">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Уровень</div>
+            <h3 class="text-xl font-bold mt-1">Прокачка до MAX уровня</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Расчёт по прогрессу &mdash; цену рассчитывает менеджер по вашему текущему уровню.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Расчёт по прогрессу</div>
+            <div class="text-xs text-neutral-400 mt-1">Discord менеджера: <span class="text-white font-mono">universalprogrammer</span></div>
+          </div>
+        </article>
+
+        <!-- 2. Beli -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="grind">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Валюта</div>
+            <h3 class="text-xl font-bold mt-1">Фарм Beli</h3>
+            <p class="text-sm text-neutral-300 mt-2">Быстрый фарм через приватный скрипт с контролем аккаунта.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">От T-Rex за 1M Beli</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 3. Фрагменты -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="grind">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Ресурсы</div>
+            <h3 class="text-xl font-bold mt-1">Фарм фрагментов</h3>
+            <p class="text-sm text-neutral-300 mt-2">Стабильный добор фрагментов под пробуждения, статы и расы.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">От Dough за 10K фрагментов</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 4. Фулл V4 раса -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="raids">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Раса</div>
+            <h3 class="text-xl font-bold mt-1">Фулл V4 раса</h3>
+            <p class="text-sm text-neutral-300 mt-2">Полная прокачка V4 с выбором режима по наличию фрагментов.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 space-y-1 text-sm">
+            <div>С фармом фрагментов: <span class="font-bold text-white">от Kitsune</span></div>
+            <div>Без фарма фрагментов: <span class="font-bold text-white">от Magnet</span></div>
+          </div>
+        </article>
+
+        <!-- 5. Полный квест к V4 -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between border-white/30" data-category="raids">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Раса &bull; Квест</div>
+            <h3 class="text-xl font-bold mt-1">Полный квест к V4</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Не считая триалов. <span class="inline-block mt-1 rounded bg-white text-black px-2 py-0.5 text-xs font-black">С ЗАХОДОМ НА АККАУНТ</span>
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Kitsune</div>
+            <div class="text-xs text-neutral-400 mt-1">Выполнение строго с заходом на аккаунт</div>
+          </div>
+        </article>
+
+        <!-- 6. Пак рейдов -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="raids">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Рейды</div>
+            <h3 class="text-xl font-bold mt-1">Пак рейдов</h3>
+            <p class="text-sm text-neutral-300 mt-2">Обычные и Advanced рейды под ключ.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 space-y-1 text-sm">
+            <div>10 обычных рейдов: <span class="font-bold text-white">от Yeti</span></div>
+            <div>5&ndash;6 Advanced рейдов: <span class="font-bold text-white">от Yeti + Tiger</span></div>
+          </div>
+        </article>
+
+        <!-- 7. Спавн Rip Indra -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="spawns">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Спавн босса</div>
+            <h3 class="text-xl font-bold mt-1">Спавн Rip Indra</h3>
+            <p class="text-sm text-neutral-300 mt-2">Призыв рейд-босса Rip Indra через наш скрипт.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Gas</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 8. Спавн Dough King -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="spawns">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Спавн босса</div>
+            <h3 class="text-xl font-bold mt-1">Спавн Dough King</h3>
+            <p class="text-sm text-neutral-300 mt-2">Призыв босса Dough King для фарма Mirror Fractal и дропа.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Tiger</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 9. Спавн Krampus -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="spawns">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Спавн босса</div>
+            <h3 class="text-xl font-bold mt-1">Спавн Krampus</h3>
+            <p class="text-sm text-neutral-300 mt-2">Призыв ивентового босса Krampus.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Yeti</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 10. Спавн Tyrant of the Skies -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="spawns">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Спавн босса</div>
+            <h3 class="text-xl font-bold mt-1">Спавн Tyrant of the Skies</h3>
+            <p class="text-sm text-neutral-300 mt-2">Быстрый призыв Tyrant of the Skies под заказ.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Dough</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 11. Поиск миража -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="spawns">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Поиск острова</div>
+            <h3 class="text-xl font-bold mt-1">Поиск миража</h3>
+            <p class="text-sm text-neutral-300 mt-2">Быстрый поиск Mirage Island с командой.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">Dough</div>
+            <div class="text-xs text-neutral-400 mt-1">Оплата: мифики / скины / мутации / пермы</div>
+          </div>
+        </article>
+
+        <!-- 12. CDK -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="styles">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Оружие</div>
+            <h3 class="text-xl font-bold mt-1">КДК (Cursed Dual Katana)</h3>
+            <p class="text-sm text-neutral-300 mt-2">Цена зависит от того, какие мечи уже открыты на аккаунте.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 space-y-1 text-sm">
+            <div>Полностью: <span class="font-bold text-white">от Magnet</span></div>
+            <div>Есть Tushita или Yama: <span class="font-bold text-white">от Yeti + Tiger</span></div>
+            <div>Есть обе (Tushita и Yama): <span class="font-bold text-white">от Yeti</span></div>
+          </div>
+        </article>
+
+        <!-- 13. Godhuman -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="styles">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Боевой стиль</div>
+            <h3 class="text-xl font-bold mt-1">Godhuman</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Индивидуальный расчёт по текущему мастерству стилей и материалам.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">По расчёту менеджера</div>
+            <div class="text-xs text-neutral-400 mt-1">Discord: <span class="text-white font-mono">universalprogrammer</span></div>
+          </div>
+        </article>
+
+        <!-- 14. ТТК -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="styles">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Оружие</div>
+            <h3 class="text-xl font-bold mt-1">ТТК (True Triple Katana)</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Сбор мечей и прокачка рассчитываются индивидуально по текущему прогрессу.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">По расчёту менеджера</div>
+            <div class="text-xs text-neutral-400 mt-1">Discord: <span class="text-white font-mono">universalprogrammer</span></div>
+          </div>
+        </article>
+
+        <!-- 15. Soul Guitar -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="styles">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Оружие</div>
+            <h3 class="text-xl font-bold mt-1">Soul Guitar</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Получение Soul Guitar рассчитывается менеджером с учётом имеющихся ресурсов.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="text-base font-black text-white">По расчёту менеджера</div>
+            <div class="text-xs text-neutral-400 mt-1">Discord: <span class="text-white font-mono">universalprogrammer</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="calculator" class="py-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl sm:text-3xl font-black">Калькулятор и отправка заказа</h2>
+        <p class="text-sm text-neutral-400 mt-1">Заявка уходит напрямую в закрытый канал Discord команды Universal Team.</p>
+
+        <form id="orderForm" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label for="serviceSelect" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Услуга</label>
+              <select id="serviceSelect" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none">
+                <option value="max_level">Прокачка до MAX уровня (расчёт по прогрессу)</option>
+                <option value="beli">Фарм Beli (от T-Rex за 1M)</option>
+                <option value="frags">Фарм фрагментов (от Dough за 10K)</option>
+                <option value="v4">Фулл V4 раса</option>
+                <option value="v4_quest">Полный квест к V4 без триалов (С ЗАХОДОМ НА АККАУНТ — Kitsune)</option>
+                <option value="raids">Пак рейдов</option>
+                <option value="rip_indra">Спавн Rip Indra (Gas)</option>
+                <option value="dough_king">Спавн Dough King (Tiger)</option>
+                <option value="krampus">Спавн Krampus (Yeti)</option>
+                <option value="tyrant">Спавн Tyrant of the Skies (Dough)</option>
+                <option value="mirage">Поиск миража (Dough)</option>
+                <option value="cdk">КДК (Cursed Dual Katana)</option>
+                <option value="godhuman">Godhuman (по расчёту менеджера)</option>
+                <option value="ttk">ТТК (по расчёту менеджера)</option>
+                <option value="soul_guitar">Soul Guitar (по расчёту менеджера)</option>
+              </select>
+            </div>
+
+            <div id="progressWrap">
+              <label id="progressLabel" for="currentLevelInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Ваш текущий уровень / прогресс</label>
+              <input id="currentLevelInput" type="text" placeholder="Например: 1850 уровень, 2 море" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+            </div>
+
+            <div id="subOptionWrap" class="hidden">
+              <label id="subOptionLabel" for="subOptionSelect" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Параметр</label>
+              <select id="subOptionSelect" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none"></select>
+            </div>
+
+            <div id="qtyWrap" class="hidden">
+              <label id="qtyLabel" for="qtyInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Количество</label>
+              <input id="qtyInput" type="number" min="1" value="1" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+            </div>
+
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Категория оплаты</span>
+              <div class="flex flex-wrap gap-2" id="payCats">
+                <button type="button" data-cat="Мифики" class="pay-cat-btn active rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition">Мифики</button>
+                <button type="button" data-cat="Скины" class="pay-cat-btn rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition">Скины</button>
+                <button type="button" data-cat="Мутации" class="pay-cat-btn rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition">Мутации</button>
+                <button type="button" data-cat="Перманенты" class="pay-cat-btn rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-neutral-300 transition">Перманенты</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2.5" id="quickPicks"></div>
+            </div>
+
+            <div>
+              <label for="offerInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Предложенная оплата</label>
+              <input id="offerInput" type="text" placeholder="Например: Kitsune или Yeti + Tiger" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="contactInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Ваш Discord / Telegram</label>
+                <input id="contactInput" type="text" required placeholder="@username или discord_tag" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+              </div>
+              <div>
+                <label for="robloxInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Ник в Roblox</label>
+                <input id="robloxInput" type="text" placeholder="Ваш никнейм" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-white/15 bg-black/75 p-5">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-neutral-400">Сводка заявки</div>
+              <div id="summaryBox" class="mt-3 space-y-2 text-sm text-neutral-200"></div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <button type="submit" id="submitBtn" class="w-full rounded-xl bg-white py-3.5 text-sm font-black text-black hover:bg-neutral-200 transition">
+                Отправить заказ в Discord
+              </button>
+              <div id="statusMsg" class="text-xs text-center text-neutral-300 min-h-[18px]"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="py-10 space-y-3">
+      <h2 class="text-2xl sm:text-3xl font-black mb-4">FAQ</h2>
+      <details class="glass-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-white">Как рассчитываются MAX уровень, Godhuman, ТТК и Soul Guitar?</summary>
+        <p class="mt-2 text-sm text-neutral-300">По текущему прогрессу аккаунта и ресурсам. Точную стоимость рассчитывает менеджер в Discord: <span class="font-mono text-white">universalprogrammer</span>.</p>
+      </details>
+      <details class="glass-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-white">Что входит в «Полный квест к V4»?</summary>
+        <p class="mt-2 text-sm text-neutral-300">Выполняется полный квест до открытия триалов (сами триалы не входят). Услуга выполняется <strong>строго с заходом на аккаунт</strong>, стоимость &mdash; Kitsune.</p>
+      </details>
+      <details class="glass-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-white">В какое время работает Universal Team?</summary>
+        <p class="mt-2 text-sm text-neutral-300">Ежедневно с 10:00 до 24:00 по МСК. Выполнение идёт через собственный приватный скрипт.</p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586605625952174123/61CAZ8FXDab82YbVdroZAn5RumnLqBzhzkWggkTV40MmBm2l9QKi-9CWKDfyp1YuEYGs';
+
+    const bgLogo = document.getElementById('bgLogoParallax');
+    window.addEventListener('scroll', () => {
+      const offset = Math.min(window.scrollY * 0.14, 140);
+      bgLogo.style.setProperty('--bg-offset', -offset + 'px');
+    }, { passive: true });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        serviceCards.forEach((card) => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    const payPresets = {
+      'Мифики': ['Kitsune', 'Yeti', 'Tiger', 'Dough', 'T-Rex', 'Gas', 'Leopard', 'Dragon'],
+      'Скины': ['Fruit Skin', 'Mythic Skin', 'Custom Skin'],
+      'Мутации': ['Mutation Fruit', 'Event Mutation'],
+      'Перманенты': ['Perm Buddha', 'Perm Portal', 'Perm Dough', 'Perm Kitsune']
+    };
+
+    let selectedPayCat = 'Мифики';
+    const payCatBtns = document.querySelectorAll('.pay-cat-btn');
+    const quickPicks = document.getElementById('quickPicks');
+    const offerInput = document.getElementById('offerInput');
+
+    function renderQuickPicks() {
+      quickPicks.innerHTML = '';
+      (payPresets[selectedPayCat] || []).forEach((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item;
+        b.className = 'rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-neutral-200 hover:bg-white hover:text-black transition';
+        b.addEventListener('click', () => {
+          const current = offerInput.value.trim();
+          if (!current) {
+            offerInput.value = item;
+          } else {
+            const parts = current.split(/\s*\+\s*/).filter(Boolean);
+            let found = false;
+            const itemLower = item.toLowerCase();
+            const updatedParts = parts.map((part) => {
+              const trimmed = part.trim();
+              const match = trimmed.match(/^(\d+)\s+(.+)$/);
+              if (match && match[2].trim().toLowerCase() === itemLower) {
+                found = true;
+                return (parseInt(match[1], 10) + 1) + ' ' + match[2].trim();
+              }
+              if (trimmed.toLowerCase() === itemLower) {
+                found = true;
+                return '2 ' + trimmed;
+              }
+              return trimmed;
+            });
+            if (!found) {
+              updatedParts.push(item);
+            }
+            offerInput.value = updatedParts.join(' + ');
+          }
+          updateSummary();
+        });
+        quickPicks.appendChild(b);
+      });
+    }
+
+    payCatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        payCatBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPayCat = btn.dataset.cat;
+        renderQuickPicks();
+        updateSummary();
+      });
+    });
+
+    const serviceSelect = document.getElementById('serviceSelect');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressLabel = document.getElementById('progressLabel');
+    const currentLevelInput = document.getElementById('currentLevelInput');
+    const subOptionWrap = document.getElementById('subOptionWrap');
+    const subOptionLabel = document.getElementById('subOptionLabel');
+    const subOptionSelect = document.getElementById('subOptionSelect');
+    const qtyWrap = document.getElementById('qtyWrap');
+    const qtyLabel = document.getElementById('qtyLabel');
+    const qtyInput = document.getElementById('qtyInput');
+    const summaryBox = document.getElementById('summaryBox');
+
+    const subOptionsMap = {
+      v4: {
+        label: 'Режим V4',
+        items: [
+          { value: 'С фармом фрагментов (от Kitsune)', text: 'С фармом фрагментов — от Kitsune' },
+          { value: 'Без фарма фрагментов (от Magnet)', text: 'Без фарма фрагментов — от Magnet' }
+        ]
+      },
+      raids: {
+        label: 'Пак рейдов',
+        items: [
+          { value: '10 обычных рейдов (от Yeti)', text: '10 обычных рейдов — от Yeti' },
+          { value: '5–6 Advanced рейдов (от Yeti + Tiger)', text: '5–6 Advanced рейдов — от Yeti + Tiger' }
+        ]
+      },
+      cdk: {
+        label: 'Состояние КДК',
+        items: [
+          { value: 'Полностью (от Magnet)', text: 'Полностью — от Magnet' },
+          { value: 'Есть Tushita или Yama (от Yeti + Tiger)', text: 'Есть Tushita или Yama — от Yeti + Tiger' },
+          { value: 'Есть обе: Tushita и Yama (от Yeti)', text: 'Есть обе (Tushita и Yama) — от Yeti' }
+        ]
+      }
+    };
+
+    const managerCalcServices = ['max_level', 'godhuman', 'ttk', 'soul_guitar'];
+
+    function syncFormControls() {
+      const s = serviceSelect.value;
+      const isManagerCalc = managerCalcServices.includes(s);
+      progressWrap.classList.toggle('hidden', !isManagerCalc);
+      if (isManagerCalc) {
+        progressLabel.textContent = s === 'max_level'
+          ? 'Ваш текущий уровень / прогресс'
+          : 'Ваш текущий прогресс / что уже есть';
+        currentLevelInput.placeholder = s === 'max_level'
+          ? 'Например: 1850 уровень, 2 море'
+          : 'Например: есть часть ресурсов / мечей';
+      }
+
+      qtyWrap.classList.toggle('hidden', !(s === 'beli' || s === 'frags'));
+      if (s === 'beli') qtyLabel.textContent = 'Количество (шаг = 1M Beli, от T-Rex)';
+      if (s === 'frags') qtyLabel.textContent = 'Количество (шаг = 10K фрагментов, от Dough)';
+
+      if (subOptionsMap[s]) {
+        subOptionWrap.classList.remove('hidden');
+        subOptionLabel.textContent = subOptionsMap[s].label;
+        subOptionSelect.innerHTML = subOptionsMap[s].items
+          .map((o) => '<option value="' + o.value + '">' + o.text + '</option>')
+          .join('');
+      } else {
+        subOptionWrap.classList.add('hidden');
+        subOptionSelect.innerHTML = '';
+      }
+      updateSummary();
+    }
+
+    function getPriceText() {
+      const s = serviceSelect.value;
+      const qty = Math.max(1, parseInt(qtyInput.value || '1', 10));
+      if (s === 'max_level') return 'Расчёт по прогрессу (менеджер: universalprogrammer)';
+      if (s === 'godhuman' || s === 'ttk' || s === 'soul_guitar') return 'По расчёту менеджера (universalprogrammer)';
+      if (s === 'v4_quest') return 'Kitsune (С ЗАХОДОМ НА АККАУНТ, без триалов)';
+      if (s === 'rip_indra') return 'Gas';
+      if (s === 'dough_king') return 'Tiger';
+      if (s === 'krampus') return 'Yeti';
+      if (s === 'tyrant') return 'Dough';
+      if (s === 'mirage') return 'Dough';
+      if (s === 'beli') return 'От ' + qty + 'x T-Rex (за ' + qty + 'M Beli)';
+      if (s === 'frags') return 'От ' + qty + 'x Dough (за ' + (qty * 10) + 'K фрагментов)';
+      return subOptionSelect.value || 'По прайсу';
+    }
+
+    function updateSummary() {
+      const s = serviceSelect.value;
+      const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+      const priceText = getPriceText();
+      const progressLine = managerCalcServices.includes(s)
+        ? '<div><span class="text-neutral-400">Прогресс:</span> <span class="font-semibold">' + (currentLevelInput.value.trim() || 'Не указан') + '</span></div>'
+        : '';
+      summaryBox.innerHTML =
+        '<div><span class="text-neutral-400">Услуга:</span> <span class="font-semibold">' + serviceText + '</span></div>' +
+        progressLine +
+        '<div><span class="text-neutral-400">Оценка:</span> <span class="font-semibold">' + priceText + '</span></div>' +
+        '<div><span class="text-neutral-400">Категория оплаты:</span> <span class="font-semibold">' + selectedPayCat + '</span></div>' +
+        '<div><span class="text-neutral-400">Предложение:</span> <span class="font-semibold">' + (offerInput.value.trim() || 'Не указано') + '</span></div>';
+    }
+
+    serviceSelect.addEventListener('change', syncFormControls);
+    [currentLevelInput, subOptionSelect, qtyInput, offerInput].forEach((el) => {
+      el.addEventListener('input', updateSummary);
+      el.addEventListener('change', updateSummary);
+    });
+
+    const form = document.getElementById('orderForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = serviceSelect.value;
+      const contact = document.getElementById('contactInput').value.trim();
+      const roblox = document.getElementById('robloxInput').value.trim() || 'Не указан';
+      const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+      const priceText = getPriceText();
+      const progressText = currentLevelInput.value.trim() || 'Не указан';
+
+      const fields = [
+        { name: 'Услуга', value: serviceText, inline: false }
+      ];
+      if (managerCalcServices.includes(s)) {
+        fields.push({ name: 'Прогресс', value: progressText, inline: false });
+      }
+      fields.push(
+        { name: 'Оценка', value: priceText, inline: false },
+        { name: 'Категория оплаты', value: selectedPayCat, inline: true },
+        { name: 'Предложение', value: offerInput.value.trim() || 'Не указано', inline: true },
+        { name: 'Контакт (Discord / Telegram)', value: contact, inline: true },
+        { name: 'Roblox ник', value: roblox, inline: true }
+      );
+
+      submitBtn.disabled = true;
+      statusMsg.textContent = 'Отправляем заявку в Discord...';
+
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Universal Orders',
+            embeds: [{
+              title: '🆕 Новый заказ — Universal Team',
+              color: 16777215,
+              fields: fields,
+              footer: { text: 'Universal Team • Blox Fruits' },
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
+        if (res.ok) {
+          statusMsg.textContent = 'Заявка отправлена в Discord! Менеджер свяжется с вами в рабочее время (10:00–24:00 МСК).';
+          form.reset();
+          syncFormControls();
+        } else {
+          statusMsg.textContent = 'Ошибка Discord (' + res.status + '). Проверьте, активен ли вебхук.';
+        }
+      } catch (err) {
+        statusMsg.textContent = 'Сетевая ошибка при отправке: ' + err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    renderQuickPicks();
+    syncFormControls();
+  </script>
+</body>
+</html>
