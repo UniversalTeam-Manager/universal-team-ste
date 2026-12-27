@@ -87,10 +87,14 @@
         </span>
         <span class="text-xs uppercase tracking-[0.2em] text-neutral-400 hidden sm:inline">Team</span>
       </a>
-      <nav class="flex items-center gap-4 text-sm text-neutral-300">
+      <nav class="flex items-center gap-3 sm:gap-5 text-sm text-neutral-300">
         <a href="#services" class="hover:text-white transition">Услуги</a>
         <a href="#calculator" class="hover:text-white transition">Заявка</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="#reviews" class="hover:text-white transition">Отзывы</a>
+        <a href="#faq" class="hover:text-white transition hidden sm:inline">FAQ</a>
+        <button type="button" id="authBtn" class="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-black transition">
+          Войти
+        </button>
       </nav>
     </div>
   </header>
@@ -448,6 +452,55 @@
       </div>
     </section>
 
+    <!-- Отзывы -->
+    <section id="reviews" class="py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black">Отзывы клиентов</h2>
+          <p class="text-sm text-neutral-400 mt-1">
+            Рейтинг <span class="text-white font-semibold">4.7 / 5.0</span> на основе <span class="text-white font-semibold">119</span> выполненных заказов.
+          </p>
+        </div>
+        <div class="text-xs text-neutral-400" id="reviewAuthHint">
+          Войдите по нику Roblox, чтобы оставить отзыв
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Форма добавления отзыва -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-1 h-fit">
+          <h3 class="text-lg font-bold text-white">Оставить отзыв</h3>
+          <form id="reviewForm" class="mt-4 space-y-4">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Оценка</span>
+              <div class="flex gap-1.5" id="starPicker">
+                <button type="button" data-star="1" class="star-btn text-2xl text-white transition">★</button>
+                <button type="button" data-star="2" class="star-btn text-2xl text-white transition">★</button>
+                <button type="button" data-star="3" class="star-btn text-white transition">★</button>
+                <button type="button" data-star="4" class="star-btn text-2xl text-white transition">★</button>
+                <button type="button" data-star="5" class="star-btn text-2xl text-white transition">★</button>
+              </div>
+            </div>
+            <div>
+              <label for="reviewServiceInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Услуга</label>
+              <input id="reviewServiceInput" type="text" placeholder="Например: Фулл V4 или Спавн Rip Indra" class="w-full rounded-xl border border-white/20 bg-black px-3.5 py-2.5 text-sm text-white focus:border-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="reviewTextInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Ваш отзыв</label>
+              <textarea id="reviewTextInput" rows="3" required placeholder="Напишите, как всё прошло..." class="w-full rounded-xl border border-white/20 bg-black px-3.5 py-2.5 text-sm text-white focus:border-white focus:outline-none resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-white py-2.5 text-sm font-black text-black hover:bg-neutral-200 transition">
+              Опубликовать отзыв
+            </button>
+            <div id="reviewStatus" class="text-xs text-center text-neutral-300 min-h-[16px]"></div>
+          </form>
+        </div>
+
+        <!-- Список отзывов -->
+        <div class="lg:col-span-2 space-y-3" id="reviewsList"></div>
+      </div>
+    </section>
+
     <section id="faq" class="py-10 space-y-3">
       <h2 class="text-2xl sm:text-3xl font-black mb-4">FAQ</h2>
       <details class="glass-card rounded-2xl p-5">
@@ -464,6 +517,27 @@
       </details>
     </section>
   </main>
+
+  <!-- Модальное окно входа по нику Roblox -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 relative">
+      <button type="button" id="closeAuthModal" class="absolute right-4 top-4 text-neutral-400 hover:text-white text-xl leading-none">&times;</button>
+      <h3 class="text-xl font-black text-white">Вход в Universal Team</h3>
+      <p class="text-xs text-neutral-400 mt-1">Просто введите свой никнейм Roblox &mdash; без пароля и почты.</p>
+      <form id="authForm" class="mt-5 space-y-4">
+        <div>
+          <label for="authNickInput" class="block text-xs uppercase tracking-wider text-neutral-400 mb-1.5">Никнейм в Roblox</label>
+          <input id="authNickInput" type="text" required minlength="3" maxlength="20" placeholder="Например: BloxKing2026" class="w-full rounded-xl border border-white/20 bg-black px-4 py-3 text-sm text-white focus:border-white focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-white py-3 text-sm font-black text-black hover:bg-neutral-200 transition">
+          Войти / Зарегистрироваться
+        </button>
+      </form>
+      <button type="button" id="logoutBtn" class="hidden mt-3 w-full rounded-xl border border-white/20 py-2.5 text-xs font-semibold text-neutral-300 hover:text-white hover:border-white transition">
+        Выйти из аккаунта
+      </button>
+    </div>
+  </div>
 
   <script>
     const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586605625952174123/61CAZ8FXDab82YbVdroZAn5RumnLqBzhzkWggkTV40MmBm2l9QKi-9CWKDfyp1YuEYGs';
@@ -715,6 +789,178 @@
 
     renderQuickPicks();
     syncFormControls();
+    // --- Простая регистрация по нику Roblox (localStorage) ---
+    const AUTH_KEY = 'ut_roblox_user';
+    const authBtn = document.getElementById('authBtn');
+    const authModal = document.getElementById('authModal');
+    const closeAuthModal = document.getElementById('closeAuthModal');
+    const authForm = document.getElementById('authForm');
+    const authNickInput = document.getElementById('authNickInput');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const robloxInputOrder = document.getElementById('robloxInput');
+    const reviewAuthHint = document.getElementById('reviewAuthHint');
+
+    function getUser() {
+      return localStorage.getItem(AUTH_KEY) || '';
+    }
+
+    function updateAuthUI() {
+      const user = getUser();
+      if (user) {
+        authBtn.textContent = user;
+        logoutBtn.classList.remove('hidden');
+        if (robloxInputOrder && !robloxInputOrder.value.trim()) {
+          robloxInputOrder.value = user;
+        }
+        reviewAuthHint.innerHTML = 'Вы вошли как <span class="text-white font-semibold">' + user + '</span>';
+      } else {
+        authBtn.textContent = 'Войти';
+        logoutBtn.classList.add('hidden');
+        reviewAuthHint.textContent = 'Войдите по нику Roblox, чтобы оставить отзыв';
+      }
+    }
+
+    function openAuthModal() {
+      authNickInput.value = getUser();
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      authNickInput.focus();
+    }
+
+    function closeModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    authBtn.addEventListener('click', openAuthModal);
+    closeAuthModal.addEventListener('click', closeModal);
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeModal();
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nick = authNickInput.value.trim();
+      if (!nick) return;
+      localStorage.setItem(AUTH_KEY, nick);
+      updateAuthUI();
+      closeModal();
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(AUTH_KEY);
+      updateAuthUI();
+      closeModal();
+    });
+
+    // --- Отзывы ---
+    const REVIEWS_KEY = 'ut_reviews_v1';
+    const defaultReviews = [
+      { author: 'DarkBlade_99', service: 'Фулл V4 раса', rating: 5, text: 'Всё сделали быстро и без лишних вопросов, рекомендую.', date: '24.12.2026' },
+      { author: 'KitsuneHunter', service: 'Спавн Rip Indra', rating: 5, text: 'Призвали за пару минут, оплату забрали мификом.', date: '22.12.2026' },
+      { author: 'NoobToPro_BF', service: 'Фарм фрагментов', rating: 4, text: 'Фрагменты дофармили в срок, всё чётко.', date: '19.12.2026' }
+    ];
+
+    function loadReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY) || 'null');
+        return Array.isArray(saved) && saved.length ? saved : defaultReviews;
+      } catch {
+        return defaultReviews;
+      }
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      const items = loadReviews();
+      list.innerHTML = items.map((r) => {
+        const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+        return '<article class="glass-card rounded-2xl p-5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div>' +
+              '<span class="font-bold text-white">' + r.author + '</span>' +
+              (r.service ? '<span class="ml-2 text-xs text-neutral-400">• ' + r.service + '</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="text-sm text-white tracking-wider">' + stars + '</span>' +
+              '<span class="text-xs text-neutral-500">' + (r.date || '') + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="mt-2 text-sm text-neutral-300">' + r.text + '</p>' +
+        '</article>';
+      }).join('');
+    }
+
+    let selectedRating = 5;
+    const starBtns = document.querySelectorAll('.star-btn');
+    function paintStars(val) {
+      starBtns.forEach((b) => {
+        const n = parseInt(b.dataset.star, 10);
+        b.classList.toggle('text-white', n <= val);
+        b.classList.toggle('text-neutral-600', n > val);
+      });
+    }
+    starBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        selectedRating = parseInt(b.dataset.star, 10);
+        paintStars(selectedRating);
+      });
+    });
+    paintStars(5);
+
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewStatus = document.getElementById('reviewStatus');
+
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = getUser();
+      if (!user) {
+        openAuthModal();
+        reviewStatus.textContent = 'Сначала введите ник Roblox.';
+        return;
+      }
+      const service = document.getElementById('reviewServiceInput').value.trim();
+      const text = document.getElementById('reviewTextInput').value.trim();
+      if (!text) return;
+
+      const today = new Date();
+      const dateStr = String(today.getDate()).padStart(2, '0') + '.' +
+        String(today.getMonth() + 1).padStart(2, '0') + '.' + today.getFullYear();
+
+      const items = loadReviews();
+      items.unshift({ author: user, service: service, rating: selectedRating, text: text, date: dateStr });
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(items));
+      renderReviews();
+      reviewForm.reset();
+      selectedRating = 5;
+      paintStars(5);
+      reviewStatus.textContent = 'Спасибо! Отзыв опубликован.';
+
+      try {
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Universal Reviews',
+            embeds: [{
+              title: '⭐ Новый отзыв — Universal Team',
+              color: 16777215,
+              fields: [
+                { name: 'Ник Roblox', value: user, inline: true },
+                { name: 'Оценка', value: '★'.repeat(selectedRating) + ' (' + selectedRating + '/5)', inline: true },
+                { name: 'Услуга', value: service || 'Не указана', inline: false },
+                { name: 'Отзыв', value: text, inline: false }
+              ],
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
+      } catch {}
+    });
+
+    updateAuthUI();
+    renderReviews();
+
   </script>
 </body>
 </html>
