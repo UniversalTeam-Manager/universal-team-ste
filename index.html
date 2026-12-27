@@ -128,7 +128,7 @@
           <div class="text-xs uppercase tracking-wider text-neutral-400 mt-1">Выполненных заказов</div>
         </div>
         <div class="glass-card rounded-2xl p-5">
-          <div class="text-3xl font-black text-white">4.7 / 5.0</div>
+          <div class="text-3xl font-black text-white" id="heroRatingStat">4.6 / 5.0</div>
           <div class="text-xs uppercase tracking-wider text-neutral-400 mt-1">Средний рейтинг</div>
         </div>
         <div class="glass-card rounded-2xl p-5">
@@ -458,7 +458,7 @@
         <div>
           <h2 class="text-2xl sm:text-3xl font-black">Отзывы клиентов</h2>
           <p class="text-sm text-neutral-400 mt-1">
-            Рейтинг <span class="text-white font-semibold">4.7 / 5.0</span> на основе <span class="text-white font-semibold">119</span> выполненных заказов.
+            Рейтинг <span class="text-white font-semibold" id="reviewsAvgStat">4.6 / 5.0</span> на основе <span class="text-white font-semibold" id="reviewsCountStat">7</span> отзывов.
           </p>
         </div>
         <div class="text-xs text-neutral-400" id="reviewAuthHint">
@@ -854,13 +854,15 @@
     });
 
     // --- Отзывы ---
-    const REVIEWS_KEY = 'ut_reviews_v2';
+    const REVIEWS_KEY = 'ut_reviews_v4';
     const defaultReviews = [
-      { author: 'pionchik67583', service: 'Фул V4 раса', rating: 5, text: 'сделали за 2 часа  я бы провозился с этим неделю спасибо', date: '27.12.2026' },
-      { author: 'Asdxcvb643', service: 'Спавн Rip Indra', rating: 5, text: 'Призвали за час , сделал тушиту , лучший сервис рекоминдую', date: '26.12.2026' },
-      { author: 'FirstSeaWorlbru', service: 'Фарм фрагментов', rating: 5, text: 'голдааа коч коч', date: '25.12.2026' },
-      { author: 'memffmfmfmfm', service: 'Фул V4 раса', rating: 4, text: '3 часа делали , хотелось бы побыстрее за такую цену', date: '24.12.2026' },
-      { author: 'CUBER_OP', service: 'ТТК', rating: 5, text: 'Сервис новый но не обманули , с аккаунта вроде ничего не спиздили', date: '23.12.2026' }
+      { author: 'newakkforbreinrot', service: 'Поиск миража', rating: 3, text: 'искали долго , чуть не уснул , но в итоге нашли , ладно пойдет', date: '27.12.2026 в 18:19 МСК' },
+      { author: 'Matvey_ttm1', service: 'Спавн Dough King', rating: 5, text: 'заспавнили быстро , забрал зеркало с первого раза , топ сервис', date: '27.12.2026 в 16:47 МСК' },
+      { author: 'pionchik67583', service: 'Фул V4 раса', rating: 5, text: 'сделали за 2 часа  я бы провозился с этим неделю спасибо', date: '27.12.2026 в 15:12 МСК' },
+      { author: 'Asdxcvb643', service: 'Спавн Rip Indra', rating: 5, text: 'Призвали за час , сделал тушиту , лучший сервис рекоминдую', date: '27.12.2026 в 13:55 МСК' },
+      { author: 'FirstSeaWorlbru', service: 'Фарм фрагментов', rating: 5, text: 'голдааа коч коч', date: '27.12.2026 в 12:34 МСК' },
+      { author: 'memffmfmfmfm', service: 'Фул V4 раса', rating: 4, text: '3 часа делали , хотелось бы побыстрее за такую цену', date: '27.12.2026 в 11:28 МСК' },
+      { author: 'CUBER_OP', service: 'ТТК', rating: 5, text: 'Сервис новый но не обманули , с аккаунта вроде ничего не спиздили', date: '27.12.2026 в 10:19 МСК' }
     ];
 
     function loadReviews() {
@@ -875,6 +877,14 @@
     function renderReviews() {
       const list = document.getElementById('reviewsList');
       const items = loadReviews();
+      const totalStars = items.reduce((sum, r) => sum + (Number(r.rating) || 0), 0);
+      const avg = items.length ? (totalStars / items.length).toFixed(1) : '0.0';
+      const heroStat = document.getElementById('heroRatingStat');
+      const avgStat = document.getElementById('reviewsAvgStat');
+      const countStat = document.getElementById('reviewsCountStat');
+      if (heroStat) heroStat.textContent = avg + ' / 5.0';
+      if (avgStat) avgStat.textContent = avg + ' / 5.0';
+      if (countStat) countStat.textContent = items.length;
       list.innerHTML = items.map((r) => {
         const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
         return '<article class="glass-card rounded-2xl p-5">' +
@@ -925,9 +935,20 @@
       const text = document.getElementById('reviewTextInput').value.trim();
       if (!text) return;
 
-      const today = new Date();
-      const dateStr = String(today.getDate()).padStart(2, '0') + '.' +
-        String(today.getMonth() + 1).padStart(2, '0') + '.' + today.getFullYear();
+      const now = new Date();
+      const datePart = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(now);
+      const timePart = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(now);
+      const dateStr = datePart + ' в ' + timePart + ' МСК';
 
       const items = loadReviews();
       items.unshift({ author: user, service: service, rating: selectedRating, text: text, date: dateStr });
