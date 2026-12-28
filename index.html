@@ -34,12 +34,29 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(239, 68, 68, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.07), transparent 50%),
+        linear-gradient(to bottom, #040406, #000000);
+    }
+
+    .bg-logo-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 90%);
     }
 
     .bg-logo-parallax {
       transform: translate3d(0, var(--bg-offset, 0px), 0) rotate(-12deg) scale(1.15);
       transition: transform 0.12s ease-out;
-      opacity: 0.10;
+      opacity: 0.08;
       width: min(92vw, 1120px);
     }
 
@@ -225,6 +242,20 @@
           </div>
         </article>
 
+        <!-- 3.5. Фарм конфет -->
+        <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="grind">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-neutral-400">Ивент • Ресурсы</div>
+            <h3 class="text-xl font-bold mt-1">Фарм конфет</h3>
+            <p class="text-sm text-neutral-300 mt-2">Каждые +1000 конфет — +30M к цене.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 space-y-1 text-sm">
+            <div>1000 конфет: <span class="font-bold text-white">Dough (30M)</span></div>
+            <div>2000 конфет: <span class="font-bold text-white">2 Dough или Gas (60M)</span></div>
+            <div>3000 конфет: <span class="font-bold text-white">Control или Torment Pain (90M)</span></div>
+          </div>
+        </article>
+
         <!-- 4. Фулл V4 раса -->
         <article class="glass-card service-card rounded-2xl p-5 flex flex-col justify-between" data-category="raids">
           <div>
@@ -405,6 +436,7 @@
                 <option value="max_level">Прокачка до MAX уровня (расчёт по прогрессу)</option>
                 <option value="beli">Фарм Beli (от T-Rex за 1M)</option>
                 <option value="frags">Фарм фрагментов (от Dough за 10K)</option>
+                <option value="candies">Фарм конфет (+30M за каждую 1000)</option>
                 <option value="v4">Фулл V4 раса</option>
                 <option value="v4_quest">Полный квест к V4 без триалов (С ЗАХОДОМ НА АККАУНТ — Kitsune)</option>
                 <option value="raids">Пак рейдов</option>
@@ -593,7 +625,7 @@
             <h4 class="text-base sm:text-lg font-extrabold text-white">Ваше предложение</h4>
             <div class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-black text-white">
               <span class="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-white text-[10px] text-black">◆</span>
-              <span id="offerTotalVal">0</span>
+              <span id="offerTotalVal">0M</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3" id="offerSlots"></div>
@@ -614,7 +646,7 @@
             <h4 class="text-base sm:text-lg font-extrabold text-white leading-tight">Сервисы которые мы можем предоставить</h4>
             <div class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-black text-white">
               <span class="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-white text-[10px] text-black">◆</span>
-              <span id="serviceTotalVal">0</span>
+              <span id="serviceTotalVal">0M</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3" id="serviceSlots"></div>
@@ -779,9 +811,10 @@
           : 'Например: есть часть ресурсов / мечей';
       }
 
-      qtyWrap.classList.toggle('hidden', !(s === 'beli' || s === 'frags'));
+      qtyWrap.classList.toggle('hidden', !(s === 'beli' || s === 'frags' || s === 'candies'));
       if (s === 'beli') qtyLabel.textContent = 'Количество (шаг = 1M Beli, от T-Rex)';
       if (s === 'frags') qtyLabel.textContent = 'Количество (шаг = 10K фрагментов, от Dough)';
+      if (s === 'candies') qtyLabel.textContent = 'Количество (шаг = 1000 конфет, +30M за шаг)';
 
       if (subOptionsMap[s]) {
         subOptionWrap.classList.remove('hidden');
@@ -809,6 +842,14 @@
       if (s === 'mirage') return 'Dough';
       if (s === 'beli') return 'От ' + qty + 'x T-Rex (за ' + qty + 'M Beli)';
       if (s === 'frags') return 'От ' + qty + 'x Dough (за ' + (qty * 10) + 'K фрагментов)';
+      if (s === 'candies') {
+        const totalM = qty * 30;
+        const candyAmt = qty * 1000;
+        if (qty === 1) return candyAmt + ' конфет — Dough (30M)';
+        if (qty === 2) return candyAmt + ' конфет — 2 Dough или Gas (60M)';
+        if (qty === 3) return candyAmt + ' конфет — Control или Torment Pain (90M)';
+        return candyAmt + ' конфет — от ' + totalM + 'M (каждые +1000 = +30M)';
+      }
       return subOptionSelect.value || 'По прайсу';
     }
 
@@ -1106,146 +1147,159 @@
 
     // Полный каталог всех трейдабельных предметов Blox Fruits (фрукты, геймпассы, перманенты, скины и мутации)
     const offerCatalog = [
-      // Mythical (Мифики)
-      { name: 'Dragon (West)', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dragon' },
-      { name: 'Dragon (East)', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dragon' },
-      { name: 'Kitsune', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'kitsune' },
-      { name: 'Yeti', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'yeti' },
-      { name: 'Tiger', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'tiger' },
-      { name: 'Leopard', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'leopard' },
-      { name: 'Gas', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'gas' },
-      { name: 'Dough', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dough' },
-      { name: 'T-Rex', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'trex' },
-      { name: 'Spirit', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'spirit' },
-      { name: 'Venom', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'venom' },
-      { name: 'Shadow', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'shadow' },
-      { name: 'Control', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'control' },
-      { name: 'Mammoth', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'mammoth' },
-      { name: 'Gravity', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'gravity' },
+      // Mythical & Legendary (скрин 1 — все цены в миллионах)
+      { name: 'Dragon (West)', cat: 'Мифики', rarity: 'Mythical', value: 3210, icon: 'dragon' },
+      { name: 'Dragon (East)', cat: 'Мифики', rarity: 'Mythical', value: 2640, icon: 'dragon' },
+      { name: 'Kitsune', cat: 'Мифики', rarity: 'Mythical', value: 510, icon: 'kitsune' },
+      { name: 'Magnet', cat: 'Мифики', rarity: 'Mythical', value: 340, icon: 'magnet' },
+      { name: 'Venom', cat: 'Мифики', rarity: 'Mythical', value: 120, icon: 'venom' },
+      { name: 'Control', cat: 'Мифики', rarity: 'Mythical', value: 90, icon: 'control' },
+      { name: 'Tiger', cat: 'Мифики', rarity: 'Mythical', value: 80, icon: 'tiger' },
+      { name: 'Yeti', cat: 'Мифики', rarity: 'Mythical', value: 70, icon: 'yeti' },
+      { name: 'Gas', cat: 'Мифики', rarity: 'Mythical', value: 60, icon: 'gas' },
+      { name: 'Dough', cat: 'Мифики', rarity: 'Mythical', value: 30, icon: 'dough' },
+      { name: 'T-Rex', cat: 'Мифики', rarity: 'Mythical', value: 20, icon: 'trex' },
+      { name: 'Gravity', cat: 'Мифики', rarity: 'Mythical', value: 10, icon: 'gravity' },
+      { name: 'Mammoth', cat: 'Мифики', rarity: 'Mythical', value: 10, icon: 'mammoth' },
+      { name: 'Spirit', cat: 'Мифики', rarity: 'Mythical', value: 10, icon: 'spirit' },
+      { name: 'Shadow', cat: 'Мифики', rarity: 'Mythical', value: 6.5, icon: 'shadow' },
 
-      // Legendary (Легендарные)
-      { name: 'Buddha', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'buddha' },
-      { name: 'Portal', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'portal' },
-      { name: 'Rumble', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'rumble' },
-      { name: 'Blizzard', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'blizzard' },
-      { name: 'Pain', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'pain' },
-      { name: 'Phoenix', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'phoenix' },
-      { name: 'Sound', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'sound' },
-      { name: 'Love', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'love' },
-      { name: 'Spider', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'spider' },
-      { name: 'Quake', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'quake' },
+      // Limited / Skins (скрины 2–5 — все цены в миллионах)
+      { name: 'Eclipse Dragon', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
+      { name: 'Rabid Dog Blade', cat: 'Скины и мутации', rarity: 'Skin', value: 25560, icon: 'darkblade' },
+      { name: 'Frosty (Frame Break)', cat: 'Скины и мутации', rarity: 'Skin', value: 11700, icon: 'skin' },
+      { name: 'Doghouse (Frame Break)', cat: 'Скины и мутации', rarity: 'Skin', value: 12740, icon: 'skin' },
+      { name: 'Frostbound Dragon', cat: 'Скины и мутации', rarity: 'Skin', value: 13500, icon: 'dragon' },
+      { name: 'Vibes (Frame Break)', cat: 'Скины и мутации', rarity: 'Skin', value: 12310, icon: 'skin' },
+      { name: 'Galaxy Empyrean Kitsune', cat: 'Скины и мутации', rarity: 'Skin', value: 11130, icon: 'kitsune' },
+      { name: 'Empyrean (Kitsune)', cat: 'Скины и мутации', rarity: 'Skin', value: 8710, icon: 'kitsune' },
+      { name: 'Ember Dragon', cat: 'Скины и мутации', rarity: 'Skin', value: 8310, icon: 'dragon' },
+      { name: 'Parrot Eagle', cat: 'Скины и мутации', rarity: 'Skin', value: 7920, icon: 'skin' },
+      { name: 'Meme-Meme', cat: 'Скины и мутации', rarity: 'Skin', value: 6930, icon: 'skin' },
+      { name: 'Purple Lightning', cat: 'Скины и мутации', rarity: 'Skin', value: 6330, icon: 'rumble' },
+      { name: 'Ravenous Venom', cat: 'Скины и мутации', rarity: 'Skin', value: 3190, icon: 'venom' },
+      { name: 'Super Spirit Pain', cat: 'Скины и мутации', rarity: 'Skin', value: 3550, icon: 'pain' },
+      { name: 'Arcsteel Magnet', cat: 'Скины и мутации', rarity: 'Skin', value: 3240, icon: 'magnet' },
+      { name: 'Snow Leopard Tiger', cat: 'Скины и мутации', rarity: 'Skin', value: 1870, icon: 'tiger' },
+      { name: 'Runic Fiend (Yeti)', cat: 'Скины и мутации', rarity: 'Skin', value: 2550, icon: 'yeti' },
+      { name: 'Divine Portal', cat: 'Скины и мутации', rarity: 'Skin', value: 2520, icon: 'portal' },
+      { name: 'Dog Blade', cat: 'Скины и мутации', rarity: 'Skin', value: 2040, icon: 'darkblade' },
+      { name: 'Red Lightning', cat: 'Скины и мутации', rarity: 'Skin', value: 2070, icon: 'rumble' },
+      { name: 'Fiend (Yeti)', cat: 'Скины и мутации', rarity: 'Skin', value: 1140, icon: 'yeti' },
+      { name: 'Werewolf (Tiger)', cat: 'Скины и мутации', rarity: 'Skin', value: 1140, icon: 'tiger' },
+      { name: 'Celestial Pain', cat: 'Скины и мутации', rarity: 'Skin', value: 960, icon: 'pain' },
+      { name: 'Daydream Portal', cat: 'Скины и мутации', rarity: 'Skin', value: 630, icon: 'portal' },
+      { name: 'Sadness Pain', cat: 'Скины и мутации', rarity: 'Skin', value: 700, icon: 'pain' },
+      { name: 'Azura Bomb', cat: 'Скины и мутации', rarity: 'Skin', value: 490, icon: 'bomb' },
+      { name: 'Nuclear Bomb', cat: 'Скины и мутации', rarity: 'Skin', value: 460, icon: 'bomb' },
+      { name: 'Matrix Eagle', cat: 'Скины и мутации', rarity: 'Skin', value: 450, icon: 'skin' },
+      { name: 'Starlight Gravity', cat: 'Скины и мутации', rarity: 'Skin', value: 450, icon: 'gravity' },
+      { name: 'Thermite Bomb', cat: 'Скины и мутации', rarity: 'Skin', value: 420, icon: 'bomb' },
+      { name: 'Green Lightning', cat: 'Скины и мутации', rarity: 'Skin', value: 350, icon: 'rumble' },
+      { name: 'Frustration Pain', cat: 'Скины и мутации', rarity: 'Skin', value: 370, icon: 'pain' },
+      { name: 'Yellow Lightning', cat: 'Скины и мутации', rarity: 'Skin', value: 320, icon: 'rumble' },
+      { name: 'Sundown Dark', cat: 'Скины и мутации', rarity: 'Skin', value: 180, icon: 'dark' },
+      { name: 'Hellfire (Gas)', cat: 'Скины и мутации', rarity: 'Skin', value: 240, icon: 'gas' },
+      { name: 'Moonstone Ice', cat: 'Скины и мутации', rarity: 'Skin', value: 120, icon: 'ice' },
+      { name: 'Rose Quartz Diamond', cat: 'Скины и мутации', rarity: 'Skin', value: 180, icon: 'diamond' },
+      { name: 'Emerald Diamond', cat: 'Скины и мутации', rarity: 'Skin', value: 140, icon: 'diamond' },
+      { name: 'Ruby Diamond', cat: 'Скины и мутации', rarity: 'Skin', value: 100, icon: 'diamond' },
+      { name: 'Torment Pain', cat: 'Скины и мутации', rarity: 'Skin', value: 90, icon: 'pain' },
+      { name: 'Requiem Eagle', cat: 'Скины и мутации', rarity: 'Skin', value: 50, icon: 'skin' },
+      { name: 'Scarlet Ghost', cat: 'Скины и мутации', rarity: 'Skin', value: 25, icon: 'ghost' },
+      { name: 'Glacier Eagle', cat: 'Скины и мутации', rarity: 'Skin', value: 25, icon: 'skin' },
+      { name: 'Bluesteel Rocket', cat: 'Скины и мутации', rarity: 'Skin', value: 10, icon: 'rocket' },
+      { name: 'Topaz Diamond', cat: 'Скины и мутации', rarity: 'Skin', value: 15, icon: 'diamond' },
+      { name: 'Celebration Bomb', cat: 'Скины и мутации', rarity: 'Skin', value: 15, icon: 'bomb' },
+      { name: 'Lime Blade', cat: 'Скины и мутации', rarity: 'Skin', value: 10, icon: 'darkblade' },
+      { name: 'Permanent Dragon Token', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
+      { name: 'Dragon Token', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
 
-      // Rare (Редкие)
-      { name: 'Magma', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'magma' },
-      { name: 'Light', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'light' },
-      { name: 'Ghost', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'ghost' },
-      { name: 'Rubber', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'rubber' },
-      { name: 'Barrier', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'barrier' },
-
-      // Uncommon (Необычные)
-      { name: 'Diamond', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'diamond' },
-      { name: 'Dark', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'dark' },
-      { name: 'Sand', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'sand' },
-      { name: 'Ice', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'ice' },
-      { name: 'Falcon', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'falcon' },
-      { name: 'Flame', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'flame' },
-
-      // Common (Обычные)
-      { name: 'Spike', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spike' },
-      { name: 'Smoke', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'smoke' },
-      { name: 'Bomb', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'bomb' },
-      { name: 'Spring', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spring' },
-      { name: 'Chop', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'chop' },
-      { name: 'Spin', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spin' },
-      { name: 'Rocket', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'rocket' },
-
-      // Gamepasses (Геймпассы)
-      { name: 'Fruit Notifier', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'notifier' },
-      { name: 'Dark Blade', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'darkblade' },
-      { name: '+1 Fruit Storage', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'storage' },
-      { name: '2x Mastery', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'mastery' },
-      { name: '2x Money', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'money' },
-      { name: '2x Boss Drops', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'drops' },
-      { name: 'Fast Boats', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'boats' },
-
-      // Permanents (Перманенты)
-      { name: 'Perm Dragon', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'dragon' },
-      { name: 'Perm Kitsune', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'kitsune' },
-      { name: 'Perm Yeti', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'yeti' },
-      { name: 'Perm Tiger', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'tiger' },
-      { name: 'Perm Leopard', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'leopard' },
-      { name: 'Perm Gas', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'gas' },
-      { name: 'Perm Dough', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'dough' },
-      { name: 'Perm T-Rex', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'trex' },
-      { name: 'Perm Spirit', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'spirit' },
-      { name: 'Perm Venom', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'venom' },
-      { name: 'Perm Shadow', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'shadow' },
-      { name: 'Perm Control', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'control' },
-      { name: 'Perm Mammoth', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'mammoth' },
-      { name: 'Perm Gravity', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'gravity' },
-      { name: 'Perm Buddha', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'buddha' },
-      { name: 'Perm Portal', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'portal' },
-      { name: 'Perm Rumble', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'rumble' },
-      { name: 'Perm Blizzard', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'blizzard' },
-      { name: 'Perm Magma', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'magma' },
-      { name: 'Perm Light', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'light' },
-      { name: 'Perm Ice', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'ice' },
-      { name: 'Perm Rocket', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'rocket' },
-
-      // Skins & Mutations (Скины и мутации)
-      { name: 'Fruit Skin (Common)', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'skin' },
-      { name: 'Fruit Skin (Mythic)', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'skin' },
-      { name: 'Mutation Fruit', cat: 'Скины и мутации', rarity: 'Mutation', value: 0, icon: 'mutation' },
-      { name: 'Event Mutation', cat: 'Скины и мутации', rarity: 'Mutation', value: 0, icon: 'mutation' },
-
-      // Scrolls (Свитки)
-      { name: 'Mythical Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' },
-      { name: 'Legendary Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' },
-      { name: 'Rare Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' }
+      // Gamepasses & Scrolls (скрин 6 — все цены в миллионах)
+      { name: 'Fruit Notifier', cat: 'Геймпассы', rarity: 'Gamepass', value: 2880, icon: 'notifier' },
+      { name: 'Mythical Scrolls', cat: 'Свитки', rarity: 'Scroll', value: 1200, icon: 'scroll' },
+      { name: 'Dark Blade', cat: 'Геймпассы', rarity: 'Gamepass', value: 825, icon: 'darkblade' },
+      { name: 'Legendary Scrolls', cat: 'Свитки', rarity: 'Scroll', value: 480, icon: 'scroll' },
+      { name: '2x Mastery', cat: 'Геймпассы', rarity: 'Gamepass', value: 300, icon: 'mastery' },
+      { name: '2x Money', cat: 'Геймпассы', rarity: 'Gamepass', value: 300, icon: 'money' },
+      { name: '+1 Fruit Storage', cat: 'Геймпассы', rarity: 'Gamepass', value: 270, icon: 'storage' },
+      { name: '2x Boss Drops', cat: 'Геймпассы', rarity: 'Gamepass', value: 180, icon: 'drops' },
+      { name: 'Fast Boats', cat: 'Геймпассы', rarity: 'Gamepass', value: 180, icon: 'boats' }
     ];
 
-    // Функция генерации чёткой векторной PNG-иконки (data URL) для каждого предмета
+    // Иллюстрированные иконки в стиле кубических фруктов с аурой (плюс поддержка локальных PNG из ./assets/items/)
+    function getItemSlug(name) {
+      return String(name || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
     function getItemBadgeDataUrl(name, rarity) {
-      const colors = {
-        'Mythical': ['#ef4444', '#7f1d1d'],
-        'Legendary': ['#a855f7', '#4c1d95'],
-        'Rare': ['#3b82f6', '#1e3a8a'],
-        'Uncommon': ['#22c55e', '#14532d'],
-        'Common': ['#737373', '#262626'],
-        'Gamepass': ['#eab308', '#713f12'],
-        'Perm': ['#f59e0b', '#78350f'],
-        'Skin': ['#ec4899', '#831843'],
-        'Mutation': ['#06b6d4', '#164e63'],
-        'Scroll': ['#d4d4d8', '#3f3f46']
+      const paletteMap = {
+        'Mythical': ['#10b981', '#064e3b', '#f59e0b', '#a855f7'],
+        'Legendary': ['#a855f7', '#3b0764', '#38bdf8', '#facc15'],
+        'Rare': ['#3b82f6', '#172554', '#93c5fd', '#ffffff'],
+        'Uncommon': ['#22c55e', '#052e16', '#86efac', '#fde047'],
+        'Common': ['#9ca3af', '#27272a', '#e5e7eb', '#d4d4d8'],
+        'Gamepass': ['#eab308', '#422006', '#fef08a', '#f97316'],
+        'Perm': ['#f59e0b', '#451a03', '#fde68a', '#ef4444'],
+        'Skin': ['#ec4899', '#500724', '#f9a8d4', '#8b5cf6'],
+        'Mutation': ['#06b6d4', '#083344', '#67e8f9', '#a855f7'],
+        'Scroll': ['#e4e4e7', '#27272a', '#ffffff', '#a1a1aa']
       };
-      const [c1, c2] = colors[rarity] || ['#ffffff', '#262626'];
-      const clean = (name || '?').replace(/^Perm\s+/i, '').replace(/\(.*?\)/g, '').trim();
-      const abbr = clean.slice(0, 2).toUpperCase();
+      const nLower = String(name || '').toLowerCase();
+      let [body, bodyDark, aura, accent] = paletteMap[rarity] || ['#10b981', '#064e3b', '#f59e0b', '#a855f7'];
+      if (nLower.includes('dragon')) { body = '#10b981'; bodyDark = '#064e3b'; aura = '#f59e0b'; accent = '#9333ea'; }
+      else if (nLower.includes('kitsune')) { body = '#38bdf8'; bodyDark = '#0c4a6e'; aura = '#a5f3fc'; accent = '#f472b6'; }
+      else if (nLower.includes('yeti')) { body = '#e0f2fe'; bodyDark = '#0369a1'; aura = '#bae6fd'; accent = '#38bdf8'; }
+      else if (nLower.includes('dough')) { body = '#f9a8d4'; bodyDark = '#831843'; aura = '#fbcfe8'; accent = '#f59e0b'; }
+      else if (nLower.includes('gas')) { body = '#a855f7'; bodyDark = '#3b0764'; aura = '#d8b4fe'; accent = '#22d3ee'; }
+      else if (nLower.includes('magnet')) { body = '#ef4444'; bodyDark = '#450a0a'; aura = '#fca5a5'; accent = '#3b82f6'; }
+
       const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">' +
-          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="' + c1 + '"/>' +
-            '<stop offset="100%" stop-color="' + c2 + '"/>' +
-          '</linearGradient></defs>' +
-          '<rect x="4" y="4" width="88" height="88" rx="22" fill="url(#g)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>' +
-          '<text x="48" y="59" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Inter, sans-serif" font-size="34" font-weight="900">' + abbr + '</text>' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">' +
+          '<defs>' +
+            '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + body + '"/><stop offset="100%" stop-color="' + bodyDark + '"/></linearGradient>' +
+            '<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + aura + '"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>' +
+          '</defs>' +
+          '<ellipse cx="64" cy="66" rx="54" ry="26" transform="rotate(-18 64 66)" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.9"/>' +
+          '<path d="M24 44 L64 26 L104 44 L104 86 L64 106 L24 86 Z" fill="url(#bg)" stroke="#09090b" stroke-width="4"/>' +
+          '<path d="M24 44 L64 62 L104 44" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>' +
+          '<path d="M40 34 L30 16 L48 28 Z M88 34 L98 16 L80 28 Z" fill="' + accent + '" stroke="#09090b" stroke-width="2.5"/>' +
+          '<polygon points="38,68 56,74 42,82" fill="#fef08a"/>' +
+          '<polygon points="90,68 72,74 86,82" fill="#fef08a"/>' +
+          '<ellipse cx="64" cy="66" rx="56" ry="22" transform="rotate(16 64 66)" fill="none" stroke="url(#ring)" stroke-width="3.5" opacity="0.85"/>' +
         '</svg>';
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
+    function getItemImgTag(name, rarity, cls) {
+      const slug = getItemSlug(name);
+      const fallback = getItemBadgeDataUrl(name, rarity);
+      return '<img src="./assets/items/' + slug + '.png" data-fallback="' + fallback + '" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="' + name + '" class="' + cls + '" />';
+    }
+
     const serviceCatalog = [
       { name: 'Прокачка до MAX', value: 0 },
-      { name: 'Фарм Beli (1M)', value: 0 },
-      { name: 'Фарм фрагментов (10K)', value: 0 },
-      { name: 'Фулл V4 раса', value: 0 },
-      { name: 'Полный квест к V4', value: 0 },
-      { name: 'Пак рейдов', value: 0 },
-      { name: 'Спавн Rip Indra', value: 0 },
-      { name: 'Спавн Dough King', value: 0 },
-      { name: 'Спавн Krampus', value: 0 },
-      { name: 'Спавн Tyrant', value: 0 },
-      { name: 'Поиск миража', value: 0 },
-      { name: 'КДК (CDK)', value: 0 },
+      { name: 'Фарм Beli (1M)', value: 20 },
+      { name: 'Фарм фрагментов (10K)', value: 30 },
+      { name: 'Фарм конфет (1000)', value: 30 },
+      { name: 'Фарм конфет (2000)', value: 60 },
+      { name: 'Фарм конфет (3000)', value: 90 },
+      { name: 'Фулл V4 раса (с фармом фрагов)', value: 510 },
+      { name: 'Фулл V4 раса (без фарма фрагов)', value: 340 },
+      { name: 'Полный квест к V4', value: 510 },
+      { name: '10 обычных рейдов', value: 70 },
+      { name: '5–6 Advanced рейдов', value: 150 },
+      { name: 'Спавн Rip Indra', value: 60 },
+      { name: 'Спавн Dough King', value: 80 },
+      { name: 'Спавн Krampus', value: 70 },
+      { name: 'Спавн Tyrant of the Skies', value: 30 },
+      { name: 'Поиск миража', value: 30 },
+      { name: 'КДК (полностью)', value: 340 },
+      { name: 'КДК (есть Tushita/Yama)', value: 150 },
+      { name: 'КДК (есть обе)', value: 70 },
       { name: 'Godhuman', value: 0 },
       { name: 'ТТК (TTK)', value: 0 },
       { name: 'Soul Guitar', value: 0 }
@@ -1285,12 +1339,11 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-2 text-left text-xs font-semibold text-white hover:bg-white hover:text-black transition group';
-        const imgSrc = getItemBadgeDataUrl(entry.name, entry.rarity || 'Scroll');
         btn.innerHTML =
-          '<img src="' + imgSrc + '" alt="' + entry.name + '" class="h-8 w-8 rounded-lg shrink-0 object-cover" />' +
+          getItemImgTag(entry.name, entry.rarity || 'Scroll', 'h-9 w-9 rounded-lg shrink-0 object-contain') +
           '<div class="min-w-0">' +
             '<div class="truncate leading-tight">' + entry.name + '</div>' +
-            '<div class="text-[10px] text-neutral-400 group-hover:text-neutral-600">' + (entry.rarity || 'Сервис') + (entry.value > 0 ? ' • ' + entry.value : '') + '</div>' +
+            '<div class="text-[10px] text-neutral-400 group-hover:text-neutral-600">' + (entry.rarity || 'Сервис') + (entry.value > 0 ? ' • ' + entry.value + 'M' : '') + '</div>' +
           '</div>';
         btn.addEventListener('click', () => {
           if (side === 'offer' && offerItems.length < 4) {
@@ -1316,7 +1369,7 @@
         : 'Добавить в «Сервисы которые мы можем предоставить»';
       calcPickerCats.innerHTML = '';
       if (side === 'offer') {
-        const cats = ['Все', 'Мифики', 'Легендарные', 'Редкие', 'Необычные', 'Обычные', 'Геймпассы', 'Перманенты', 'Скины и мутации', 'Свитки'];
+        const cats = ['Все', 'Мифики', 'Редкие', 'Необычные', 'Обычные', 'Геймпассы', 'Перманенты', 'Скины и мутации', 'Свитки'];
         cats.forEach((c) => {
           const b = document.createElement('button');
           b.type = 'button';
@@ -1346,12 +1399,11 @@
           const item = items[i];
           const card = document.createElement('div');
           card.className = 'slot-filled-box relative flex h-28 sm:h-32 flex-col items-center justify-center rounded-2xl p-3 text-center';
-          const badgeUrl = getItemBadgeDataUrl(item.name, item.rarity || 'Scroll');
           card.innerHTML =
             '<button type="button" class="absolute right-2 top-1.5 text-xs text-neutral-400 hover:text-white" aria-label="Удалить">&times;</button>' +
-            '<img src="' + badgeUrl + '" alt="' + item.name + '" class="h-11 w-11 rounded-xl mb-1.5 shadow-sm" />' +
+            getItemImgTag(item.name, item.rarity || 'Scroll', 'h-12 w-12 rounded-xl mb-1 object-contain') +
             '<div class="text-xs sm:text-sm font-bold text-white leading-tight line-clamp-1">' + item.name + '</div>' +
-            '<div class="mt-0.5 text-[11px] text-neutral-400">◆ ' + item.value + '</div>';
+            '<div class="mt-0.5 text-[11px] text-neutral-400">◆ ' + item.value + 'M</div>';
           card.querySelector('button').addEventListener('click', () => {
             items.splice(i, 1);
             renderTradeSlots();
@@ -1379,13 +1431,34 @@
       renderSideSlots(serviceSlotsEl, serviceItems, 'service');
       const sumOffer = offerItems.reduce((s, x) => s + (Number(x.value) || 0), 0);
       const sumService = serviceItems.reduce((s, x) => s + (Number(x.value) || 0), 0);
-      offerTotalVal.textContent = sumOffer;
-      serviceTotalVal.textContent = sumService;
+      offerTotalVal.textContent = sumOffer + 'M';
+      serviceTotalVal.textContent = sumService + 'M';
 
       if (!offerItems.length && !serviceItems.length) {
         tradeCalcStatus.textContent = 'Выберите предметы и услуги для сравнения.';
+      } else if (offerItems.length && !serviceItems.length && sumOffer > 0) {
+        const priced = serviceCatalog.filter((x) => x.value > 0);
+        const exact = priced.filter((x) => x.value === sumOffer).map((x) => x.name);
+        if (exact.length) {
+          tradeCalcStatus.innerHTML = 'За <span class="text-white font-bold">' + sumOffer + 'M</span> доступно: <span class="text-white font-semibold">' + exact.join(' или ') + '</span>.';
+        } else {
+          const affordable = priced.filter((x) => x.value <= sumOffer).sort((a, b) => b.value - a.value);
+          if (affordable.length) {
+            const topVal = affordable[0].value;
+            const topNames = affordable.filter((x) => x.value === topVal).map((x) => x.name);
+            const candyK = Math.floor(sumOffer / 30) * 1000;
+            const candyHint = candyK >= 1000 ? ' или Фарм конфет (' + candyK + ')' : '';
+            tradeCalcStatus.innerHTML = 'За <span class="text-white font-bold">' + sumOffer + 'M</span> доступно: <span class="text-white font-semibold">' + topNames.join(' или ') + candyHint + '</span>.';
+          } else {
+            tradeCalcStatus.textContent = 'За ' + sumOffer + 'M пока нет услуг (минимум 20M — Фарм Beli).';
+          }
+        }
       } else {
-        tradeCalcStatus.textContent = 'Выбрано: ' + offerItems.length + ' предл. ↔ ' + serviceItems.length + ' серв. (цены будут обновлены по прайсу).';
+        const diff = sumOffer - sumService;
+        const diffText = sumService > 0
+          ? (diff >= 0 ? ' • Запас: +' + diff + 'M' : ' • Не хватает: ' + Math.abs(diff) + 'M')
+          : '';
+        tradeCalcStatus.textContent = 'Выбрано: ' + offerItems.length + ' предл. (' + sumOffer + 'M) ↔ ' + serviceItems.length + ' серв. (' + sumService + 'M)' + diffText;
       }
     }
 
