@@ -573,9 +573,17 @@
       <button type="button" id="closeTradeCalcBtn" class="absolute right-4 top-4 text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
       <div class="mb-5 pr-8">
         <h3 class="text-xl sm:text-2xl font-black text-white">Калькулятор обмена</h3>
-        <p class="text-xs text-neutral-400 mt-1">
-          Добавьте предметы слева и услуги справа. По умолчанию цены временные &mdash; обновим после финального прайс-листа.
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+          <p class="text-xs text-neutral-400">
+            Автосинхронизация с <a href="https://bloxfruitsvalues.com" target="_blank" rel="noopener" class="text-white underline decoration-white/40 hover:decoration-white">bloxfruitsvalues.com</a> через ваш прокси/API + кэш и ручной импорт.
+          </p>
+          <div class="flex items-center gap-2">
+            <span id="valuesSyncBadge" class="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-[11px] text-neutral-300">Кэш / офлайн</span>
+            <button type="button" id="syncValuesBtn" class="rounded-lg border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-white hover:text-black transition">
+              Обновить цены
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-5 items-stretch">
@@ -615,11 +623,13 @@
 
       <!-- Панель выбора предмета / услуги -->
       <div id="calcPickerPanel" class="hidden mt-5 rounded-2xl border border-white/20 bg-black/90 p-4">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="text-sm font-bold text-white" id="calcPickerTitle">Выберите предмет</div>
           <button type="button" id="closePickerBtn" class="text-xs text-neutral-400 hover:text-white">Закрыть</button>
         </div>
-        <div class="flex flex-wrap gap-2" id="calcPickerList"></div>
+        <input id="calcPickerSearch" type="text" placeholder="Поиск (например: Kitsune, Buddha, Perm, Dark Blade...)" class="w-full rounded-xl border border-white/20 bg-black px-3.5 py-2 text-xs text-white focus:border-white focus:outline-none mb-2.5" />
+        <div class="flex flex-wrap gap-1.5 mb-3" id="calcPickerCats"></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-60 overflow-y-auto pr-1" id="calcPickerList"></div>
       </div>
 
       <!-- Нижняя панель итога -->
@@ -1094,23 +1104,134 @@
     const tradeCalcStatus = document.getElementById('tradeCalcStatus');
     const applyToOrderBtn = document.getElementById('applyToOrderBtn');
 
-    // Временные заглушки (обновим после получения финального прайс-листа)
+    // Полный каталог всех трейдабельных предметов Blox Fruits (фрукты, геймпассы, перманенты, скины и мутации)
     const offerCatalog = [
-      { name: 'Kitsune', value: 0 },
-      { name: 'Yeti', value: 0 },
-      { name: 'Tiger', value: 0 },
-      { name: 'Dough', value: 0 },
-      { name: 'T-Rex', value: 0 },
-      { name: 'Gas', value: 0 },
-      { name: 'Leopard', value: 0 },
-      { name: 'Dragon', value: 0 },
-      { name: 'Fruit Skin', value: 0 },
-      { name: 'Mutation Fruit', value: 0 },
-      { name: 'Perm Buddha', value: 0 },
-      { name: 'Perm Portal', value: 0 },
-      { name: 'Perm Dough', value: 0 },
-      { name: 'Perm Kitsune', value: 0 }
+      // Mythical (Мифики)
+      { name: 'Dragon (West)', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dragon' },
+      { name: 'Dragon (East)', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dragon' },
+      { name: 'Kitsune', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'kitsune' },
+      { name: 'Yeti', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'yeti' },
+      { name: 'Tiger', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'tiger' },
+      { name: 'Leopard', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'leopard' },
+      { name: 'Gas', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'gas' },
+      { name: 'Dough', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'dough' },
+      { name: 'T-Rex', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'trex' },
+      { name: 'Spirit', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'spirit' },
+      { name: 'Venom', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'venom' },
+      { name: 'Shadow', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'shadow' },
+      { name: 'Control', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'control' },
+      { name: 'Mammoth', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'mammoth' },
+      { name: 'Gravity', cat: 'Мифики', rarity: 'Mythical', value: 0, icon: 'gravity' },
+
+      // Legendary (Легендарные)
+      { name: 'Buddha', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'buddha' },
+      { name: 'Portal', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'portal' },
+      { name: 'Rumble', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'rumble' },
+      { name: 'Blizzard', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'blizzard' },
+      { name: 'Pain', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'pain' },
+      { name: 'Phoenix', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'phoenix' },
+      { name: 'Sound', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'sound' },
+      { name: 'Love', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'love' },
+      { name: 'Spider', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'spider' },
+      { name: 'Quake', cat: 'Легендарные', rarity: 'Legendary', value: 0, icon: 'quake' },
+
+      // Rare (Редкие)
+      { name: 'Magma', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'magma' },
+      { name: 'Light', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'light' },
+      { name: 'Ghost', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'ghost' },
+      { name: 'Rubber', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'rubber' },
+      { name: 'Barrier', cat: 'Редкие', rarity: 'Rare', value: 0, icon: 'barrier' },
+
+      // Uncommon (Необычные)
+      { name: 'Diamond', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'diamond' },
+      { name: 'Dark', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'dark' },
+      { name: 'Sand', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'sand' },
+      { name: 'Ice', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'ice' },
+      { name: 'Falcon', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'falcon' },
+      { name: 'Flame', cat: 'Необычные', rarity: 'Uncommon', value: 0, icon: 'flame' },
+
+      // Common (Обычные)
+      { name: 'Spike', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spike' },
+      { name: 'Smoke', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'smoke' },
+      { name: 'Bomb', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'bomb' },
+      { name: 'Spring', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spring' },
+      { name: 'Chop', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'chop' },
+      { name: 'Spin', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'spin' },
+      { name: 'Rocket', cat: 'Обычные', rarity: 'Common', value: 0, icon: 'rocket' },
+
+      // Gamepasses (Геймпассы)
+      { name: 'Fruit Notifier', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'notifier' },
+      { name: 'Dark Blade', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'darkblade' },
+      { name: '+1 Fruit Storage', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'storage' },
+      { name: '2x Mastery', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'mastery' },
+      { name: '2x Money', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'money' },
+      { name: '2x Boss Drops', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'drops' },
+      { name: 'Fast Boats', cat: 'Геймпассы', rarity: 'Gamepass', value: 0, icon: 'boats' },
+
+      // Permanents (Перманенты)
+      { name: 'Perm Dragon', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'dragon' },
+      { name: 'Perm Kitsune', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'kitsune' },
+      { name: 'Perm Yeti', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'yeti' },
+      { name: 'Perm Tiger', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'tiger' },
+      { name: 'Perm Leopard', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'leopard' },
+      { name: 'Perm Gas', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'gas' },
+      { name: 'Perm Dough', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'dough' },
+      { name: 'Perm T-Rex', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'trex' },
+      { name: 'Perm Spirit', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'spirit' },
+      { name: 'Perm Venom', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'venom' },
+      { name: 'Perm Shadow', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'shadow' },
+      { name: 'Perm Control', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'control' },
+      { name: 'Perm Mammoth', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'mammoth' },
+      { name: 'Perm Gravity', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'gravity' },
+      { name: 'Perm Buddha', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'buddha' },
+      { name: 'Perm Portal', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'portal' },
+      { name: 'Perm Rumble', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'rumble' },
+      { name: 'Perm Blizzard', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'blizzard' },
+      { name: 'Perm Magma', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'magma' },
+      { name: 'Perm Light', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'light' },
+      { name: 'Perm Ice', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'ice' },
+      { name: 'Perm Rocket', cat: 'Перманенты', rarity: 'Perm', value: 0, icon: 'rocket' },
+
+      // Skins & Mutations (Скины и мутации)
+      { name: 'Fruit Skin (Common)', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'skin' },
+      { name: 'Fruit Skin (Mythic)', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'skin' },
+      { name: 'Mutation Fruit', cat: 'Скины и мутации', rarity: 'Mutation', value: 0, icon: 'mutation' },
+      { name: 'Event Mutation', cat: 'Скины и мутации', rarity: 'Mutation', value: 0, icon: 'mutation' },
+
+      // Scrolls (Свитки)
+      { name: 'Mythical Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' },
+      { name: 'Legendary Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' },
+      { name: 'Rare Scroll', cat: 'Свитки', rarity: 'Scroll', value: 0, icon: 'scroll' }
     ];
+
+    // Функция генерации чёткой векторной PNG-иконки (data URL) для каждого предмета
+    function getItemBadgeDataUrl(name, rarity) {
+      const colors = {
+        'Mythical': ['#ef4444', '#7f1d1d'],
+        'Legendary': ['#a855f7', '#4c1d95'],
+        'Rare': ['#3b82f6', '#1e3a8a'],
+        'Uncommon': ['#22c55e', '#14532d'],
+        'Common': ['#737373', '#262626'],
+        'Gamepass': ['#eab308', '#713f12'],
+        'Perm': ['#f59e0b', '#78350f'],
+        'Skin': ['#ec4899', '#831843'],
+        'Mutation': ['#06b6d4', '#164e63'],
+        'Scroll': ['#d4d4d8', '#3f3f46']
+      };
+      const [c1, c2] = colors[rarity] || ['#ffffff', '#262626'];
+      const clean = (name || '?').replace(/^Perm\s+/i, '').replace(/\(.*?\)/g, '').trim();
+      const abbr = clean.slice(0, 2).toUpperCase();
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="' + c1 + '"/>' +
+            '<stop offset="100%" stop-color="' + c2 + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect x="4" y="4" width="88" height="88" rx="22" fill="url(#g)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>' +
+          '<text x="48" y="59" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Inter, sans-serif" font-size="34" font-weight="900">' + abbr + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     const serviceCatalog = [
       { name: 'Прокачка до MAX', value: 0 },
@@ -1146,18 +1267,31 @@
       calcPickerPanel.classList.add('hidden');
     }
 
-    function openPicker(side) {
-      activePickerSide = side;
+    const calcPickerSearch = document.getElementById('calcPickerSearch');
+    const calcPickerCats = document.getElementById('calcPickerCats');
+    let activePickerCat = 'Все';
+
+    function renderPickerItems() {
+      const side = activePickerSide;
       const list = side === 'offer' ? offerCatalog : serviceCatalog;
-      calcPickerTitle.textContent = side === 'offer'
-        ? 'Добавить в «Ваше предложение»'
-        : 'Добавить в «Сервисы которые мы можем предоставить»';
+      const q = (calcPickerSearch.value || '').trim().toLowerCase();
       calcPickerList.innerHTML = '';
-      list.forEach((entry) => {
+      const filtered = list.filter((entry) => {
+        const catOk = side !== 'offer' || activePickerCat === 'Все' || entry.cat === activePickerCat;
+        const qOk = !q || entry.name.toLowerCase().includes(q) || (entry.rarity || '').toLowerCase().includes(q) || (entry.cat || '').toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      filtered.forEach((entry) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'rounded-lg border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-black transition';
-        btn.textContent = entry.name + (entry.value > 0 ? ' (' + entry.value + ')' : '');
+        btn.className = 'flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-2 text-left text-xs font-semibold text-white hover:bg-white hover:text-black transition group';
+        const imgSrc = getItemBadgeDataUrl(entry.name, entry.rarity || 'Scroll');
+        btn.innerHTML =
+          '<img src="' + imgSrc + '" alt="' + entry.name + '" class="h-8 w-8 rounded-lg shrink-0 object-cover" />' +
+          '<div class="min-w-0">' +
+            '<div class="truncate leading-tight">' + entry.name + '</div>' +
+            '<div class="text-[10px] text-neutral-400 group-hover:text-neutral-600">' + (entry.rarity || 'Сервис') + (entry.value > 0 ? ' • ' + entry.value : '') + '</div>' +
+          '</div>';
         btn.addEventListener('click', () => {
           if (side === 'offer' && offerItems.length < 4) {
             offerItems.push({ ...entry });
@@ -1169,6 +1303,39 @@
         });
         calcPickerList.appendChild(btn);
       });
+    }
+
+    calcPickerSearch.addEventListener('input', renderPickerItems);
+
+    function openPicker(side) {
+      activePickerSide = side;
+      activePickerCat = 'Все';
+      calcPickerSearch.value = '';
+      calcPickerTitle.textContent = side === 'offer'
+        ? 'Добавить в «Ваше предложение»'
+        : 'Добавить в «Сервисы которые мы можем предоставить»';
+      calcPickerCats.innerHTML = '';
+      if (side === 'offer') {
+        const cats = ['Все', 'Мифики', 'Легендарные', 'Редкие', 'Необычные', 'Обычные', 'Геймпассы', 'Перманенты', 'Скины и мутации', 'Свитки'];
+        cats.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = c;
+          b.className = 'rounded-lg border border-white/20 px-2.5 py-1 text-[11px] font-semibold transition ' +
+            (c === activePickerCat ? 'bg-white text-black' : 'text-neutral-300 hover:text-white');
+          b.addEventListener('click', () => {
+            activePickerCat = c;
+            Array.from(calcPickerCats.children).forEach((el) => {
+              const isAct = el.textContent === c;
+              el.className = 'rounded-lg border border-white/20 px-2.5 py-1 text-[11px] font-semibold transition ' +
+                (isAct ? 'bg-white text-black' : 'text-neutral-300 hover:text-white');
+            });
+            renderPickerItems();
+          });
+          calcPickerCats.appendChild(b);
+        });
+      }
+      renderPickerItems();
       calcPickerPanel.classList.remove('hidden');
     }
 
@@ -1179,10 +1346,12 @@
           const item = items[i];
           const card = document.createElement('div');
           card.className = 'slot-filled-box relative flex h-28 sm:h-32 flex-col items-center justify-center rounded-2xl p-3 text-center';
+          const badgeUrl = getItemBadgeDataUrl(item.name, item.rarity || 'Scroll');
           card.innerHTML =
             '<button type="button" class="absolute right-2 top-1.5 text-xs text-neutral-400 hover:text-white" aria-label="Удалить">&times;</button>' +
-            '<div class="text-sm font-bold text-white leading-tight">' + item.name + '</div>' +
-            '<div class="mt-1 text-xs text-neutral-400">◆ ' + item.value + '</div>';
+            '<img src="' + badgeUrl + '" alt="' + item.name + '" class="h-11 w-11 rounded-xl mb-1.5 shadow-sm" />' +
+            '<div class="text-xs sm:text-sm font-bold text-white leading-tight line-clamp-1">' + item.name + '</div>' +
+            '<div class="mt-0.5 text-[11px] text-neutral-400">◆ ' + item.value + '</div>';
           card.querySelector('button').addEventListener('click', () => {
             items.splice(i, 1);
             renderTradeSlots();
@@ -1220,7 +1389,94 @@
       }
     }
 
-    openTradeCalcBtn.addEventListener('click', openTradeModal);
+
+    // --- Автосинхронизация цен с bloxfruitsvalues.com ---
+    const VALUES_CACHE_KEY = 'ut_bfv_cache_v1';
+    const VALUES_ENDPOINT_KEY = 'ut_bfv_endpoint_v1';
+    const DEFAULT_VALUES_ENDPOINT = ''; // Вставьте сюда URL вашего Worker / JSON-эндпоинта, если хотите общий автосинк для всех
+
+    const valuesSyncBadge = document.getElementById('valuesSyncBadge');
+    const syncValuesBtn = document.getElementById('syncValuesBtn');
+
+    function applyValuesMap(valuesMap, sourceLabel, updatedAt) {
+      if (!valuesMap || typeof valuesMap !== 'object') return false;
+      let updatedCount = 0;
+      offerCatalog.forEach((item) => {
+        const keyLower = item.name.toLowerCase();
+        const matchKey = Object.keys(valuesMap).find((k) => k.toLowerCase() === keyLower);
+        if (matchKey !== undefined) {
+          const num = Number(valuesMap[matchKey]);
+          if (!Number.isNaN(num) && num >= 0) {
+            item.value = num;
+            updatedCount++;
+          }
+        }
+      });
+      if (updatedCount > 0) {
+        localStorage.setItem(VALUES_CACHE_KEY, JSON.stringify({
+          map: valuesMap,
+          source: sourceLabel || 'bloxfruitsvalues.com',
+          updatedAt: updatedAt || new Date().toISOString()
+        }));
+        const timeStr = new Date(updatedAt || Date.now()).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        if (valuesSyncBadge) valuesSyncBadge.textContent = sourceLabel + ' • ' + timeStr;
+        renderTradeSlots();
+        if (!calcPickerPanel.classList.contains('hidden')) renderPickerItems();
+        return true;
+      }
+      return false;
+    }
+
+    function loadCachedValues() {
+      try {
+        const raw = localStorage.getItem(VALUES_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.map) {
+          applyValuesMap(parsed.map, 'Кэш BFV', parsed.updatedAt);
+        }
+      } catch {}
+    }
+
+    async function syncFromBloxFruitsValues(manual) {
+      const endpoint = (localStorage.getItem(VALUES_ENDPOINT_KEY) || DEFAULT_VALUES_ENDPOINT || '').trim();
+      if (!endpoint) {
+        if (valuesSyncBadge) valuesSyncBadge.textContent = 'Нужен URL прокси/API';
+        if (manual) {
+          const entered = prompt(
+            'Прямой запрос из браузера к bloxfruitsvalues.com блокируется CORS/Cloudflare.\n' +
+            'Укажите URL вашего JSON-эндпоинта / Cloudflare Worker (или оставьте пустым):',
+            localStorage.getItem(VALUES_ENDPOINT_KEY) || ''
+          );
+          if (entered !== null) {
+            localStorage.setItem(VALUES_ENDPOINT_KEY, entered.trim());
+            if (entered.trim()) return syncFromBloxFruitsValues(false);
+          }
+        }
+        return;
+      }
+
+      if (valuesSyncBadge) valuesSyncBadge.textContent = 'Синхронизация...';
+      try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const map = data && data.values ? data.values : data;
+        const ok = applyValuesMap(map, 'BFV Live', data.updatedAt || new Date().toISOString());
+        if (!ok && valuesSyncBadge) valuesSyncBadge.textContent = 'Формат не совпал';
+      } catch (err) {
+        if (valuesSyncBadge) valuesSyncBadge.textContent = 'Ошибка синка (кэш)';
+      }
+    }
+
+    if (syncValuesBtn) {
+      syncValuesBtn.addEventListener('click', () => syncFromBloxFruitsValues(true));
+    }
+
+    loadCachedValues();
+    syncFromBloxFruitsValues(false);
+
+        openTradeCalcBtn.addEventListener('click', openTradeModal);
     closeTradeCalcBtn.addEventListener('click', closeTradeModal);
     closePickerBtn.addEventListener('click', () => calcPickerPanel.classList.add('hidden'));
     tradeCalcModal.addEventListener('click', (e) => {
