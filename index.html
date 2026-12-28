@@ -54,8 +54,8 @@
     }
 
     .bg-logo-parallax {
-      transform: translate3d(0, var(--bg-offset, 0px), 0) rotate(-12deg) scale(1.15);
-      transition: transform 0.12s ease-out;
+      transform: rotate(-12deg) scale(1.08);
+      will-change: auto;
       opacity: 0.08;
       width: min(92vw, 1120px);
     }
@@ -536,7 +536,7 @@
               <div class="flex gap-1.5" id="starPicker">
                 <button type="button" data-star="1" class="star-btn text-2xl text-white transition">★</button>
                 <button type="button" data-star="2" class="star-btn text-2xl text-white transition">★</button>
-                <button type="button" data-star="3" class="star-btn text-white transition">★</button>
+                <button type="button" data-star="3" class="star-btn text-2xl text-white transition">★</button>
                 <button type="button" data-star="4" class="star-btn text-2xl text-white transition">★</button>
                 <button type="button" data-star="5" class="star-btn text-2xl text-white transition">★</button>
               </div>
@@ -678,12 +678,6 @@
 
   <script>
     const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586605625952174123/61CAZ8FXDab82YbVdroZAn5RumnLqBzhzkWggkTV40MmBm2l9QKi-9CWKDfyp1YuEYGs';
-
-    const bgLogo = document.getElementById('bgLogoParallax');
-    window.addEventListener('scroll', () => {
-      const offset = Math.min(window.scrollY * 0.14, 140);
-      bgLogo.style.setProperty('--bg-offset', -offset + 'px');
-    }, { passive: true });
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     const serviceCards = document.querySelectorAll('.service-card');
@@ -935,6 +929,7 @@
 
     renderQuickPicks();
     syncFormControls();
+
     // --- Простая регистрация по нику Roblox (localStorage) ---
     const AUTH_KEY = 'ut_roblox_user';
     const authBtn = document.getElementById('authBtn');
@@ -1129,6 +1124,7 @@
 
     updateAuthUI();
     renderReviews();
+
     // --- Калькулятор обмена (Ваше предложение <-> Сервисы) ---
     const tradeCalcModal = document.getElementById('tradeCalcModal');
     const openTradeCalcBtn = document.getElementById('openTradeCalcBtn');
@@ -1145,9 +1141,7 @@
     const tradeCalcStatus = document.getElementById('tradeCalcStatus');
     const applyToOrderBtn = document.getElementById('applyToOrderBtn');
 
-    // Полный каталог всех трейдабельных предметов Blox Fruits (фрукты, геймпассы, перманенты, скины и мутации)
     const offerCatalog = [
-      // Mythical & Legendary (скрин 1 — все цены в миллионах)
       { name: 'Dragon (West)', cat: 'Мифики', rarity: 'Mythical', value: 3210, icon: 'dragon' },
       { name: 'Dragon (East)', cat: 'Мифики', rarity: 'Mythical', value: 2640, icon: 'dragon' },
       { name: 'Kitsune', cat: 'Мифики', rarity: 'Mythical', value: 510, icon: 'kitsune' },
@@ -1164,7 +1158,6 @@
       { name: 'Spirit', cat: 'Мифики', rarity: 'Mythical', value: 10, icon: 'spirit' },
       { name: 'Shadow', cat: 'Мифики', rarity: 'Mythical', value: 6.5, icon: 'shadow' },
 
-      // Limited / Skins (скрины 2–5 — все цены в миллионах)
       { name: 'Eclipse Dragon', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
       { name: 'Rabid Dog Blade', cat: 'Скины и мутации', rarity: 'Skin', value: 25560, icon: 'darkblade' },
       { name: 'Frosty (Frame Break)', cat: 'Скины и мутации', rarity: 'Skin', value: 11700, icon: 'skin' },
@@ -1215,7 +1208,6 @@
       { name: 'Permanent Dragon Token', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
       { name: 'Dragon Token', cat: 'Скины и мутации', rarity: 'Skin', value: 0, icon: 'dragon' },
 
-      // Gamepasses & Scrolls (скрин 6 — все цены в миллионах)
       { name: 'Fruit Notifier', cat: 'Геймпассы', rarity: 'Gamepass', value: 2880, icon: 'notifier' },
       { name: 'Mythical Scrolls', cat: 'Свитки', rarity: 'Scroll', value: 1200, icon: 'scroll' },
       { name: 'Dark Blade', cat: 'Геймпассы', rarity: 'Gamepass', value: 825, icon: 'darkblade' },
@@ -1227,7 +1219,67 @@
       { name: 'Fast Boats', cat: 'Геймпассы', rarity: 'Gamepass', value: 180, icon: 'boats' }
     ];
 
-    // Иллюстрированные иконки в стиле кубических фруктов с аурой (плюс поддержка локальных PNG из ./assets/items/)
+    const WEBP_IMAGE_MAP = {
+      'Dragon (West)': 'Dragon_West_fruit.webp',
+      'Dragon (East)': 'Dragon_East_Fruit.webp',
+      'Kitsune': 'Kitsune_Fruit.webp',
+      'Magnet': 'Magnet_Fruit.webp',
+      'Venom': 'Venom_Fruit.webp',
+      'Control': 'Control_Fruit.webp',
+      'Tiger': 'Tiger_Fruit.webp',
+      'Yeti': 'yeti_fruit.webp',
+      'Gas': 'Gas_Fruit.webp',
+      'Dough': 'Dough_Fruit.webp',
+      'T-Rex': 'T-Rex_Fruit.webp',
+      'Gravity': 'Gravity_Fruit.webp',
+      'Mammoth': 'Mammoth_Fruit.webp',
+      'Spirit': 'Spirit_Fruit.webp',
+      'Shadow': 'Shadow_Fruit.webp',
+
+      'Eclipse Dragon': 'Eclipse_dragon.webp',
+      'Frostbound Dragon': 'Frostbound_Dragon.webp',
+      'Galaxy Empyrean Kitsune': 'Galaxy_kitsune.webp',
+      'Empyrean (Kitsune)': 'Empyrean_Fruit.webp',
+      'Ember Dragon': 'Ember_Dragon.webp',
+      'Purple Lightning': 'Purple_Lighting.webp',
+      'Ravenous Venom': 'Ravenous_venom.webp',
+      'Super Spirit Pain': 'Super_Spirit_Pain.webp',
+      'Arcsteel Magnet': 'Arcsteel magnet.webp',
+      'Snow Leopard Tiger': 'Snow_Leopard_fruit.webp',
+      'Runic Fiend (Yeti)': 'Runic_Fiend_yeti.webp',
+      'Divine Portal': 'Divine_Portal.webp',
+      'Red Lightning': 'Red_Lighting.webp',
+      'Fiend (Yeti)': 'Fiend_Fruit.webp',
+      'Werewolf (Tiger)': 'Werewolf_Tiger.webp',
+      'Celestial Pain': 'Celestial_pain.webp',
+      'Daydream Portal': 'Daydream_Portal.webp',
+      'Sadness Pain': 'Sadness_Pain.webp',
+      'Azura Bomb': 'Azura_Bomb.webp',
+      'Nuclear Bomb': 'Nuclear_Bomb.webp',
+      'Matrix Eagle': 'Matrix_Eagle.webp',
+      'Starlight Gravity': 'Starlight_gravity.webp',
+      'Thermite Bomb': 'Thermite_Bomb.webp',
+      'Green Lightning': 'Green_Lighting.webp',
+      'Frustration Pain': 'Frustration_pain.webp',
+      'Yellow Lightning': 'Yellow_Lighting.webp',
+      'Sundown Dark': 'Sundown_Dark.webp',
+      'Hellfire (Gas)': 'Hellfire_Gas.webp',
+      'Moonstone Ice': 'Moonstone_Ice.webp',
+      'Rose Quartz Diamond': 'Rose_Quartz_diamond.webp',
+      'Emerald Diamond': 'Emerald_Diamond.webp',
+      'Ruby Diamond': 'Ruby_Diamond.webp',
+      'Torment Pain': 'Torment_Pain.webp',
+      'Requiem Eagle': 'Requeim_Eagle.webp',
+      'Scarlet Ghost': 'Scarlet_Ghost.webp',
+      'Glacier Eagle': 'Glacier_Eagle.webp',
+      'Bluesteel Rocket': 'Bluesteel_Rocket.webp',
+      'Topaz Diamond': 'Topaz_Diamond.webp',
+      'Celebration Bomb': 'Celebration_Bomb.webp',
+      'Lime Blade': 'Lime_Blade.webp',
+      'Permanent Dragon Token': 'Permament_Dragon.webp',
+      'Dragon Token': 'Permament_Dragon.webp'
+    };
+
     function getItemSlug(name) {
       return String(name || '')
         .toLowerCase()
@@ -1235,49 +1287,13 @@
         .replace(/^-|-$/g, '');
     }
 
-    function getItemBadgeDataUrl(name, rarity) {
-      const paletteMap = {
-        'Mythical': ['#10b981', '#064e3b', '#f59e0b', '#a855f7'],
-        'Legendary': ['#a855f7', '#3b0764', '#38bdf8', '#facc15'],
-        'Rare': ['#3b82f6', '#172554', '#93c5fd', '#ffffff'],
-        'Uncommon': ['#22c55e', '#052e16', '#86efac', '#fde047'],
-        'Common': ['#9ca3af', '#27272a', '#e5e7eb', '#d4d4d8'],
-        'Gamepass': ['#eab308', '#422006', '#fef08a', '#f97316'],
-        'Perm': ['#f59e0b', '#451a03', '#fde68a', '#ef4444'],
-        'Skin': ['#ec4899', '#500724', '#f9a8d4', '#8b5cf6'],
-        'Mutation': ['#06b6d4', '#083344', '#67e8f9', '#a855f7'],
-        'Scroll': ['#e4e4e7', '#27272a', '#ffffff', '#a1a1aa']
-      };
-      const nLower = String(name || '').toLowerCase();
-      let [body, bodyDark, aura, accent] = paletteMap[rarity] || ['#10b981', '#064e3b', '#f59e0b', '#a855f7'];
-      if (nLower.includes('dragon')) { body = '#10b981'; bodyDark = '#064e3b'; aura = '#f59e0b'; accent = '#9333ea'; }
-      else if (nLower.includes('kitsune')) { body = '#38bdf8'; bodyDark = '#0c4a6e'; aura = '#a5f3fc'; accent = '#f472b6'; }
-      else if (nLower.includes('yeti')) { body = '#e0f2fe'; bodyDark = '#0369a1'; aura = '#bae6fd'; accent = '#38bdf8'; }
-      else if (nLower.includes('dough')) { body = '#f9a8d4'; bodyDark = '#831843'; aura = '#fbcfe8'; accent = '#f59e0b'; }
-      else if (nLower.includes('gas')) { body = '#a855f7'; bodyDark = '#3b0764'; aura = '#d8b4fe'; accent = '#22d3ee'; }
-      else if (nLower.includes('magnet')) { body = '#ef4444'; bodyDark = '#450a0a'; aura = '#fca5a5'; accent = '#3b82f6'; }
-
-      const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">' +
-          '<defs>' +
-            '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + body + '"/><stop offset="100%" stop-color="' + bodyDark + '"/></linearGradient>' +
-            '<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + aura + '"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>' +
-          '</defs>' +
-          '<ellipse cx="64" cy="66" rx="54" ry="26" transform="rotate(-18 64 66)" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.9"/>' +
-          '<path d="M24 44 L64 26 L104 44 L104 86 L64 106 L24 86 Z" fill="url(#bg)" stroke="#09090b" stroke-width="4"/>' +
-          '<path d="M24 44 L64 62 L104 44" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>' +
-          '<path d="M40 34 L30 16 L48 28 Z M88 34 L98 16 L80 28 Z" fill="' + accent + '" stroke="#09090b" stroke-width="2.5"/>' +
-          '<polygon points="38,68 56,74 42,82" fill="#fef08a"/>' +
-          '<polygon points="90,68 72,74 86,82" fill="#fef08a"/>' +
-          '<ellipse cx="64" cy="66" rx="56" ry="22" transform="rotate(16 64 66)" fill="none" stroke="url(#ring)" stroke-width="3.5" opacity="0.85"/>' +
-        '</svg>';
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
     function getItemImgTag(name, rarity, cls) {
-      const slug = getItemSlug(name);
-      const fallback = getItemBadgeDataUrl(name, rarity);
-      return '<img src="./assets/items/' + slug + '.png" data-fallback="' + fallback + '" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="' + name + '" class="' + cls + '" />';
+      const mappedFile = WEBP_IMAGE_MAP[name];
+      if (!mappedFile) {
+        return '<div class="' + cls + ' flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-neutral-500">?</div>';
+      }
+      const src = './WEBP картинки/' + mappedFile;
+      return '<img src="' + src + '" alt="' + name + '" class="' + cls + '" loading="lazy" />';
     }
 
     const serviceCatalog = [
@@ -1462,11 +1478,10 @@
       }
     }
 
-
     // --- Автосинхронизация цен с bloxfruitsvalues.com ---
     const VALUES_CACHE_KEY = 'ut_bfv_cache_v1';
     const VALUES_ENDPOINT_KEY = 'ut_bfv_endpoint_v1';
-    const DEFAULT_VALUES_ENDPOINT = ''; // Вставьте сюда URL вашего Worker / JSON-эндпоинта, если хотите общий автосинк для всех
+    const DEFAULT_VALUES_ENDPOINT = '';
 
     const valuesSyncBadge = document.getElementById('valuesSyncBadge');
     const syncValuesBtn = document.getElementById('syncValuesBtn');
@@ -1549,7 +1564,7 @@
     loadCachedValues();
     syncFromBloxFruitsValues(false);
 
-        openTradeCalcBtn.addEventListener('click', openTradeModal);
+    openTradeCalcBtn.addEventListener('click', openTradeModal);
     closeTradeCalcBtn.addEventListener('click', closeTradeModal);
     closePickerBtn.addEventListener('click', () => calcPickerPanel.classList.add('hidden'));
     tradeCalcModal.addEventListener('click', (e) => {
@@ -1575,8 +1590,6 @@
       const calcSec = document.getElementById('calculator');
       if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
     });
-
-
   </script>
 </body>
 </html>
